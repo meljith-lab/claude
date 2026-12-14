@@ -44,6 +44,7 @@ p{margin:0 0 12px;max-width:68ch}
 .seg{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px;gap:2px;box-shadow:0 6px 20px rgba(20,40,30,.12)}
 .seg button{font:600 15px var(--body);color:var(--ink);background:transparent;border:0;border-radius:999px;padding:8px 14px;cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--leaf);color:var(--surface)}
+.seg .lab{font:600 13px var(--body);color:var(--muted);padding:0 2px 0 9px;align-self:center}
 .swatches{display:inline-flex;gap:8px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;color:var(--muted);box-shadow:0 6px 20px rgba(20,40,30,.12)}
 .sw{width:24px;height:24px;border-radius:50%;border:2px solid var(--surface);outline:1px solid var(--line);cursor:pointer;padding:0}
 .sw[aria-pressed="true"]{outline:2px solid var(--ink)}
@@ -61,6 +62,14 @@ button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px}
 .rec{border:1px solid var(--line);border-left:5px solid var(--pink);border-radius:16px;background:var(--surface);padding:20px 22px;margin:0 0 34px}
 .rec h2{color:var(--pink);margin-bottom:8px}.rec p{max-width:72ch;margin:0}
+.fronts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin:0 0 20px}
+.front{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.front svg{display:block;width:100%;height:auto;background:#DCE7E3}
+.front .ft{padding:13px 16px 16px}
+.front h3{font-family:var(--display);font-size:18px;margin:0 0 4px}
+.front p{font-size:14.5px;color:var(--muted);margin:0 0 7px;max-width:none}
+.front .cost{font-size:13px;color:var(--leaf);font-weight:600}
+.badge{display:inline-block;font-size:12px;font-weight:600;color:var(--surface);background:var(--pink);border-radius:999px;padding:2px 9px;margin-left:8px;vertical-align:middle}
 .tablewrap{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:15.5px}
 th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -84,7 +93,7 @@ tr.sum td{font-weight:600}
 <div class="wrap">
 <header>
   <h1>Meljith house renovation<span>Your plan, built as a two-storey Kerala home — Byndoor</span></h1>
-  <p class="lede">This is the design I recommend you build from your plan. The ground floor stays as drawn; a lighter new first floor goes on top with two bedrooms, two bathrooms, a hall and a deep front balcony, under a clay-tile Kerala roof. Drag to turn the model, pinch or scroll to zoom, switch the wall colour, and use <b>Top view</b> to see the roof.</p>
+  <p class="lede">This is the design I recommend you build from your plan. The ground floor stays as drawn; a lighter new first floor goes on top with two bedrooms, two bathrooms, a hall and a deep front balcony, under a clay-tile Kerala roof. Drag to turn the model, pinch or scroll to zoom, switch the wall colour, roof design and balcony railing, and use <b>Top view</b> to see the roof.</p>
 </header>
 
 <section class="viewer" aria-label="3D model of the house">
@@ -103,6 +112,16 @@ tr.sum td{font-weight:600}
       <button class="sw" data-col="#C7D3B5" style="background:#C7D3B5" aria-label="Sage green" aria-pressed="false"></button>
       <button class="sw" data-col="#E9C98E" style="background:#E9C98E" aria-label="Sand yellow" aria-pressed="false"></button>
     </div>
+    <div class="seg" role="group" aria-label="Roof design"><span class="lab">Roof</span>
+      <button data-roof="hip" aria-pressed="true">Clay hip</button>
+      <button data-roof="gable" aria-pressed="false">Clay gable</button>
+      <button data-roof="flat" aria-pressed="false">Flat RCC</button>
+    </div>
+    <div class="seg" role="group" aria-label="Balcony railing"><span class="lab">Balcony</span>
+      <button data-bal="wood" aria-pressed="true">Wood</button>
+      <button data-bal="glass" aria-pressed="false">Glass</button>
+      <button data-bal="grill" aria-pressed="false">Steel grill</button>
+    </div>
     <div class="seg" role="group" aria-label="Spin"><button id="spin" aria-pressed="false">Auto-rotate</button></div>
     <div class="seg" role="group" aria-label="Lighting"><button id="night" aria-pressed="false">Evening lights</button></div>
   </div>
@@ -113,17 +132,124 @@ tr.sum td{font-weight:600}
   <div><b>770 sq ft</b><small>New first floor rooms</small></div>
   <div><b>260 sq ft</b><small>First floor balcony</small></div>
   <div><b>2 bed + 2 bath</b><small>Upstairs, with hall</small></div>
-  <div><b>Clay tile roofs</b><small>Hip roof with lattice gable</small></div>
+  <div><b>3 roof designs</b><small>Clay hip, clay gable or flat RCC</small></div>
 </div>
 
 <section class="rec">
   <h2>Why this version</h2>
-  <p>Your drawing shows a full first floor reached by an inside staircase. On an existing single-storey house that is close to a rebuild: it loads every ground-floor wall, needs new footings and columns, and the inside stair takes a room off the ground floor. This design keeps the same rooms but lands them more lightly — the new floor sits back from the front, reuses the outside staircase you already have, and leaves the old stair space as a pooja room and store. You still get two real bedrooms, two baths, a hall and a 260&nbsp;sq&nbsp;ft balcony upstairs, for about <b>₹26 lakh</b> instead of a near-rebuild, with the coastal roof and wide overhangs built in. If you would rather have the bigger full-footprint first floor exactly as your drawing shows, I can draw and cost that version too.</p>
+  <p>Your drawing shows a full first floor reached by an inside staircase. On an existing single-storey house that is close to a rebuild: it loads every ground-floor wall, needs new footings and columns, and the inside stair takes a room off the ground floor. This design keeps the same rooms but lands them more lightly — the new floor sits back from the front, and the staircase runs up inside the ground floor, in the old stair corner. You still get two real bedrooms, two baths, a hall and a 260&nbsp;sq&nbsp;ft balcony upstairs, for about <b>₹26 lakh</b> instead of a near-rebuild, with the coastal roof and wide overhangs built in. If you would rather have the bigger full-footprint first floor exactly as your drawing shows, I can draw and cost that version too.</p>
+</section>
+
+<section style="margin:6px 0 34px">
+  <h2 style="margin:0 0 4px">Front design options</h2>
+  <p class="lede" style="margin-bottom:16px">Four fronts for the same house and the same rooms. The 3D model shows option 1. Pick a direction and I will build it into the model and cost it.</p>
+  <div class="fronts">
+
+    <div class="front">
+      <svg viewBox="0 0 300 210" role="img" aria-label="Kerala traditional front elevation">
+        <rect x="34" y="118" width="232" height="72" fill="#F2EEE6" stroke="#4b443e" stroke-width="1.2"/>
+        <rect x="34" y="190" width="232" height="8" fill="#8A847B"/>
+        <rect x="70" y="66" width="168" height="52" fill="#F2EEE6" stroke="#4b443e" stroke-width="1.2"/>
+        <path d="M56,66 L120,33 L188,33 L252,66 Z" fill="#B5542E" stroke="#8F4225" stroke-width="1.2"/>
+        <rect x="56" y="66" width="196" height="5" fill="#8F4225"/>
+        <path d="M120,33 L154,17 L188,33 Z" fill="#CF9365" stroke="#6B4425"/>
+        <g stroke="#6B4425"><line x1="140" y1="25" x2="140" y2="33"/><line x1="154" y1="19" x2="154" y2="33"/><line x1="168" y1="25" x2="168" y2="33"/></g>
+        <rect x="70" y="108" width="100" height="10" fill="#E3DDD0" stroke="#4b443e"/>
+        <rect x="70" y="95" width="100" height="4" fill="#6B4425"/>
+        <g stroke="#6B4425" stroke-width="2"><line x1="80" y1="99" x2="80" y2="108"/><line x1="94" y1="99" x2="94" y2="108"/><line x1="108" y1="99" x2="108" y2="108"/><line x1="122" y1="99" x2="122" y2="108"/><line x1="136" y1="99" x2="136" y2="108"/><line x1="150" y1="99" x2="150" y2="108"/><line x1="160" y1="99" x2="160" y2="108"/></g>
+        <path d="M28,120 L112,120 L98,138 L42,138 Z" fill="#B5542E" stroke="#8F4225"/>
+        <rect x="40" y="138" width="7" height="52" fill="#8A847B" stroke="#4b443e"/>
+        <rect x="95" y="138" width="7" height="52" fill="#F2EEE6" stroke="#4b443e"/>
+        <rect x="112" y="146" width="24" height="44" fill="#6B4425"/>
+        <rect x="152" y="140" width="34" height="30" fill="#AFC6CE" stroke="#6B4425" stroke-width="1.5"/>
+        <rect x="208" y="140" width="34" height="30" fill="#AFC6CE" stroke="#6B4425" stroke-width="1.5"/>
+        <rect x="196" y="80" width="32" height="26" fill="#AFC6CE" stroke="#6B4425" stroke-width="1.5"/>
+        <circle cx="144" cy="134" r="2.6" fill="#E9C98E"/><circle cx="60" cy="150" r="2.6" fill="#E9C98E"/>
+      </svg>
+      <div class="ft">
+        <h3>1 · Kerala traditional<span class="badge">In the 3D</span></h3>
+        <p>Clay-tile hip roof, lattice gable, stone-clad pillars, a round porch column and a wooden balcony. Warm and rooted in the local style.</p>
+        <div class="cost">Baseline cost</div>
+      </div>
+    </div>
+
+    <div class="front">
+      <svg viewBox="0 0 300 210" role="img" aria-label="Kerala contemporary front elevation">
+        <rect x="34" y="118" width="232" height="72" fill="#F6F4EF" stroke="#4b443e" stroke-width="1.2"/>
+        <rect x="34" y="190" width="232" height="8" fill="#6E6A63"/>
+        <rect x="70" y="70" width="168" height="48" fill="#F6F4EF" stroke="#4b443e" stroke-width="1.2"/>
+        <path d="M60,70 L130,49 L178,49 L248,70 Z" fill="#B5542E" stroke="#8F4225" stroke-width="1.2"/>
+        <rect x="60" y="70" width="188" height="5" fill="#8F4225"/>
+        <rect x="34" y="112" width="232" height="7" fill="#9A4A2E"/>
+        <rect x="212" y="75" width="26" height="115" fill="#7A5330"/>
+        <g stroke="#5A3A22" stroke-width="1.4"><line x1="212" y1="84" x2="238" y2="84"/><line x1="212" y1="96" x2="238" y2="96"/><line x1="212" y1="108" x2="238" y2="108"/><line x1="212" y1="120" x2="238" y2="120"/><line x1="212" y1="132" x2="238" y2="132"/><line x1="212" y1="144" x2="238" y2="144"/><line x1="212" y1="156" x2="238" y2="156"/><line x1="212" y1="168" x2="238" y2="168"/><line x1="212" y1="180" x2="238" y2="180"/></g>
+        <rect x="70" y="106" width="104" height="12" fill="#E3DDD0" stroke="#4b443e"/>
+        <rect x="72" y="92" width="100" height="14" fill="#AFC6CE" stroke="#8aa0a8"/>
+        <rect x="110" y="150" width="28" height="40" fill="#5A3A22"/>
+        <rect x="44" y="138" width="58" height="34" fill="#AFC6CE" stroke="#4b443e" stroke-width="1.5"/>
+        <rect x="150" y="138" width="52" height="34" fill="#AFC6CE" stroke="#4b443e" stroke-width="1.5"/>
+        <rect x="150" y="80" width="46" height="24" fill="#AFC6CE" stroke="#4b443e" stroke-width="1.5"/>
+      </svg>
+      <div class="ft">
+        <h3>2 · Kerala contemporary</h3>
+        <p>White walls, a full-height wooden louvre panel, a laterite band between floors and a glass balcony. The tile roof keeps it local.</p>
+        <div class="cost">About the same as option 1</div>
+      </div>
+    </div>
+
+    <div class="front">
+      <svg viewBox="0 0 300 210" role="img" aria-label="Modern flat-roof front elevation">
+        <rect x="34" y="118" width="232" height="72" fill="#F2F1ED" stroke="#4b443e" stroke-width="1.2"/>
+        <rect x="34" y="190" width="232" height="8" fill="#55524C"/>
+        <rect x="66" y="64" width="176" height="54" fill="#EFEEEA" stroke="#4b443e" stroke-width="1.2"/>
+        <rect x="62" y="56" width="184" height="9" fill="#D8D5CE" stroke="#4b443e"/>
+        <rect x="66" y="92" width="176" height="7" fill="#2F5A43"/>
+        <rect x="30" y="122" width="88" height="9" fill="#CFCCC4" stroke="#4b443e"/>
+        <rect x="40" y="131" width="10" height="59" fill="#D8D5CE" stroke="#4b443e"/>
+        <rect x="98" y="131" width="10" height="59" fill="#D8D5CE" stroke="#4b443e"/>
+        <rect x="66" y="106" width="110" height="12" fill="#E3DDD0" stroke="#4b443e"/>
+        <rect x="68" y="92" width="106" height="14" fill="#9FC2CE" stroke="#7fa0ac"/>
+        <g fill="#9FC2CE" stroke="#4b443e" stroke-width="1.5"><rect x="150" y="134" width="58" height="40"/><rect x="214" y="134" width="30" height="40"/><rect x="150" y="70" width="54" height="26"/></g>
+        <line x1="179" y1="134" x2="179" y2="174" stroke="#4b443e"/>
+        <rect x="120" y="146" width="26" height="44" fill="#3A3A3A"/>
+      </svg>
+      <div class="ft">
+        <h3>3 · Modern</h3>
+        <p>Flat RCC roof with a clean parapet, a bold colour band, box columns, big aluminium windows and a glass balcony. Pairs with the flat roof option.</p>
+        <div class="cost">About ₹4–5 lakh less (flat roof)</div>
+      </div>
+    </div>
+
+    <div class="front">
+      <svg viewBox="0 0 300 210" role="img" aria-label="Laterite and white front elevation">
+        <rect x="34" y="118" width="232" height="72" fill="#F6F4EF" stroke="#4b443e" stroke-width="1.2"/>
+        <rect x="34" y="190" width="232" height="8" fill="#6E6A63"/>
+        <rect x="74" y="66" width="164" height="52" fill="#F6F4EF" stroke="#4b443e" stroke-width="1.2"/>
+        <rect x="34" y="66" width="40" height="124" fill="#9A4A2E"/>
+        <g stroke="#7a3a22" stroke-width="1"><line x1="34" y1="82" x2="74" y2="82"/><line x1="34" y1="98" x2="74" y2="98"/><line x1="34" y1="114" x2="74" y2="114"/><line x1="34" y1="130" x2="74" y2="130"/><line x1="34" y1="146" x2="74" y2="146"/><line x1="34" y1="162" x2="74" y2="162"/><line x1="34" y1="178" x2="74" y2="178"/><line x1="54" y1="66" x2="54" y2="190"/></g>
+        <path d="M62,66 L150,42 L248,66 Z" fill="#B5542E" stroke="#8F4225"/>
+        <rect x="62" y="66" width="186" height="5" fill="#8F4225"/>
+        <path d="M78,120 L130,120 L118,136 L90,136 Z" fill="#B5542E" stroke="#8F4225"/>
+        <rect x="82" y="106" width="92" height="12" fill="#E3DDD0" stroke="#4b443e"/>
+        <g stroke="#3A3A3A" stroke-width="1.6"><line x1="92" y1="94" x2="92" y2="106"/><line x1="104" y1="94" x2="104" y2="106"/><line x1="116" y1="94" x2="116" y2="106"/><line x1="128" y1="94" x2="128" y2="106"/><line x1="140" y1="94" x2="140" y2="106"/><line x1="152" y1="94" x2="152" y2="106"/><line x1="164" y1="94" x2="164" y2="106"/></g>
+        <rect x="88" y="150" width="26" height="40" fill="#5A3A22"/>
+        <rect x="150" y="138" width="50" height="34" fill="#AFC6CE" stroke="#4b443e" stroke-width="1.5"/>
+        <rect x="150" y="80" width="46" height="24" fill="#AFC6CE" stroke="#4b443e" stroke-width="1.5"/>
+        <rect x="126" y="182" width="18" height="8" fill="#2F5A43"/>
+      </svg>
+      <div class="ft">
+        <h3>4 · Laterite &amp; white</h3>
+        <p>A full-height laterite feature wall against white render, a pitched tile porch and a wooden door. A warm South-Indian modern look.</p>
+        <div class="cost">About ₹1–1.5 lakh more (stone wall)</div>
+      </div>
+    </div>
+
+  </div>
 </section>
 
 <section class="panel" style="margin-bottom:28px">
   <h2>First floor plan (top view)</h2>
-  <p class="lede">The new floor is pushed to the back of the house: its front wall sits 14'9" behind the front edge, with a deep 9 ft balcony and the existing lower sitout roof in front of it. The back-left corner above the pooja + store stays as an open terrace for the water tank. You reach the floor by the outside staircase you already have.</p>
+  <p class="lede">The new floor is pushed to the back of the house: its front wall sits 14'9" behind the front edge, with a deep 9 ft balcony and the existing lower sitout roof in front of it. The back-left corner stays as a small open terrace for the water tank, next to where the stair comes up. You reach the first floor by a new staircase inside the ground floor.</p>
   <svg viewBox="0 0 441.5 563.2" role="img" aria-label="Top view floor plan of the new first floor" style="width:100%;max-width:600px;display:block;margin:0 auto">
 <style>.we{stroke:var(--ink);stroke-width:7;stroke-linecap:square}.wi{stroke:var(--ink);stroke-width:4;stroke-linecap:square}
 .wn{stroke:#5B9BB5;stroke-width:4}.bal{fill:none;stroke:var(--laterite);stroke-width:2.5;stroke-dasharray:6 4}
@@ -132,7 +258,7 @@ tr.sum td{font-weight:600}
 .dr{fill:none;stroke:var(--muted);stroke-width:1.2}.rn{font:600 13px Hind,system-ui,sans-serif;fill:var(--ink);text-anchor:middle}
 .rs{font:11.5px Hind,system-ui,sans-serif;fill:var(--muted);text-anchor:middle}.dm{stroke:var(--pink);stroke-width:1.2}
 .dt{font:600 12px Hind,system-ui,sans-serif;fill:var(--pink);text-anchor:middle}</style>
-<rect x="50" y="40" width="126.5" height="88" class="ter"/><circle cx="83" cy="73" r="26.4" class="tank"/><rect x="50" y="480" width="335.5" height="63.2" class="low"/><line x1="50" y1="128" x2="143.5" y2="128" class="we"/><line x1="171" y1="128" x2="176.5" y2="128" class="we"/><line x1="176.5" y1="40" x2="176.5" y2="128" class="we"/><line x1="176.5" y1="40" x2="308.5" y2="40" class="we"/><line x1="308.5" y1="40" x2="308.5" y2="172" class="we"/><line x1="308.5" y1="172" x2="385.5" y2="172" class="we"/><line x1="50" y1="128" x2="50" y2="381" class="we"/><line x1="385.5" y1="172" x2="385.5" y2="183" class="we"/><line x1="385.5" y1="216" x2="385.5" y2="381" class="we"/><line x1="50" y1="381" x2="281" y2="381" class="we"/><line x1="314" y1="381" x2="385.5" y2="381" class="we"/><line x1="138" y1="128" x2="138" y2="249" class="wi"/><line x1="176.5" y1="128" x2="215" y2="128" class="wi"/><line x1="242.5" y1="128" x2="308.5" y2="128" class="wi"/><line x1="50" y1="249" x2="94" y2="249" class="wi"/><line x1="121.5" y1="249" x2="149" y2="249" class="wi"/><line x1="182" y1="249" x2="336" y2="249" class="wi"/><line x1="369" y1="249" x2="385.5" y2="249" class="wi"/><line x1="215" y1="249" x2="215" y2="381" class="wi"/><line x1="50" y1="172" x2="50" y2="194" class="wn"/><line x1="50" y1="293" x2="50" y2="337" class="wn"/><line x1="385.5" y1="293" x2="385.5" y2="337" class="wn"/><line x1="226" y1="40" x2="259" y2="40" class="wn"/><line x1="94" y1="381" x2="149" y2="381" class="wn"/><path d="M50,381 H385.5 V425 H352.5 V480 H50 Z" class="bal"/><rect x="352.5" y="425" width="33.0" height="60.5" class="stone"/><rect x="50" y="462.4" width="17.6" height="17.6" class="stone"/><rect x="388.2" y="161" width="33.0" height="280.5" class="st"/><line x1="388.2" y1="221.5" x2="421.2" y2="221.5" class="tr"/><line x1="388.2" y1="235.2" x2="421.2" y2="235.2" class="tr"/><line x1="388.2" y1="249.0" x2="421.2" y2="249.0" class="tr"/><line x1="388.2" y1="262.8" x2="421.2" y2="262.8" class="tr"/><line x1="388.2" y1="276.5" x2="421.2" y2="276.5" class="tr"/><line x1="388.2" y1="290.2" x2="421.2" y2="290.2" class="tr"/><line x1="388.2" y1="304.0" x2="421.2" y2="304.0" class="tr"/><line x1="388.2" y1="317.8" x2="421.2" y2="317.8" class="tr"/><line x1="388.2" y1="331.5" x2="421.2" y2="331.5" class="tr"/><line x1="388.2" y1="345.2" x2="421.2" y2="345.2" class="tr"/><line x1="388.2" y1="359.0" x2="421.2" y2="359.0" class="tr"/><line x1="388.2" y1="372.8" x2="421.2" y2="372.8" class="tr"/><line x1="388.2" y1="386.5" x2="421.2" y2="386.5" class="tr"/><line x1="388.2" y1="400.2" x2="421.2" y2="400.2" class="tr"/><line x1="388.2" y1="414.0" x2="421.2" y2="414.0" class="tr"/><line x1="388.2" y1="427.8" x2="421.2" y2="427.8" class="tr"/><line x1="388.2" y1="441.5" x2="421.2" y2="441.5" class="tr"/><path d="M143.5,128 L171.0,128.0 A27.5,27.5 0 0 1 143.5,155.5" class="dr"/><path d="M215,128 L215.0,100.5 A27.5,27.5 0 0 1 242.5,128.0" class="dr"/><path d="M94,249 L121.5,249.0 A27.5,27.5 0 0 1 94.0,276.5" class="dr"/><path d="M149,249 L182.0,249.0 A33,33 0 0 1 149.0,282.0" class="dr"/><path d="M336,249 L369.0,249.0 A33,33 0 0 1 336.0,282.0" class="dr"/><path d="M281,381 L281.0,348.0 A33,33 0 0 1 314.0,381.0" class="dr"/><path d="M385.5,216 L352.5,216.0 A33,33 0 0 1 385.5,183.0" class="dr"/><text x="132.5" y="311" class="rn">Bedroom 1</text><text x="132.5" y="328" class="rs">15'0" × 12'0"</text><text x="300.2" y="311" class="rn">Bedroom 2</text><text x="300.2" y="328" class="rs">15'6" × 12'0"</text><text x="94" y="184.5" class="rn">Attached bath</text><text x="94" y="201.5" class="rs">8'0" × 11'0"</text><text x="242.5" y="80" class="rn">Bathroom</text><text x="242.5" y="97" class="rs">12'0" × 8'0"</text><text x="264.5" y="184.5" class="rn">Hall</text><text x="264.5" y="201.5" class="rs">22'6" × 11'0"</text><text x="201.2" y="427.6" class="rn">Balcony</text><text x="201.2" y="444.6" class="rs">27'6" × 9'0"</text><text x="145.7" y="94.3" class="rn">Terrace</text><text x="145.7" y="111.3" class="rs">11'6" × 8'0"</text><text x="217.8" y="509" class="rn">Lower sitout roof (existing)</text><text x="217.8" y="526" class="rs">not walkable</text><text x="404.8" y="304" class="rs" transform="rotate(-90 404.8 304)">Outside stair (existing)</text><line x1="50" y1="22" x2="385.5" y2="22" class="dm"/><text x="217.75" y="16" class="dt">30'6"</text><line x1="28" y1="381" x2="28" y2="543.2" class="dm"/><text x="22" y="462.1" class="dt" transform="rotate(-90 22 462.1)">14'9" set back</text></svg>
+<rect x="50" y="40" width="126.5" height="88" class="ter"/><circle cx="83" cy="73" r="26.4" class="tank"/><rect x="50" y="480" width="335.5" height="63.2" class="low"/><line x1="50" y1="128" x2="143.5" y2="128" class="we"/><line x1="171" y1="128" x2="176.5" y2="128" class="we"/><line x1="176.5" y1="40" x2="176.5" y2="128" class="we"/><line x1="176.5" y1="40" x2="308.5" y2="40" class="we"/><line x1="308.5" y1="40" x2="308.5" y2="172" class="we"/><line x1="308.5" y1="172" x2="385.5" y2="172" class="we"/><line x1="50" y1="128" x2="50" y2="381" class="we"/><line x1="385.5" y1="172" x2="385.5" y2="183" class="we"/><line x1="385.5" y1="216" x2="385.5" y2="381" class="we"/><line x1="50" y1="381" x2="281" y2="381" class="we"/><line x1="314" y1="381" x2="385.5" y2="381" class="we"/><line x1="138" y1="128" x2="138" y2="249" class="wi"/><line x1="176.5" y1="128" x2="215" y2="128" class="wi"/><line x1="242.5" y1="128" x2="308.5" y2="128" class="wi"/><line x1="50" y1="249" x2="94" y2="249" class="wi"/><line x1="121.5" y1="249" x2="149" y2="249" class="wi"/><line x1="182" y1="249" x2="336" y2="249" class="wi"/><line x1="369" y1="249" x2="385.5" y2="249" class="wi"/><line x1="215" y1="249" x2="215" y2="381" class="wi"/><line x1="50" y1="172" x2="50" y2="194" class="wn"/><line x1="50" y1="293" x2="50" y2="337" class="wn"/><line x1="385.5" y1="293" x2="385.5" y2="337" class="wn"/><line x1="226" y1="40" x2="259" y2="40" class="wn"/><line x1="94" y1="381" x2="149" y2="381" class="wn"/><path d="M50,381 H385.5 V425 H352.5 V480 H50 Z" class="bal"/><rect x="352.5" y="425" width="33.0" height="60.5" class="stone"/><rect x="50" y="462.4" width="17.6" height="17.6" class="stone"/><rect x="113" y="46" width="58" height="80" class="st"/><line x1="113" y1="56" x2="171" y2="56" class="tr"/><line x1="113" y1="66" x2="171" y2="66" class="tr"/><line x1="113" y1="76" x2="171" y2="76" class="tr"/><line x1="113" y1="86" x2="171" y2="86" class="tr"/><line x1="113" y1="96" x2="171" y2="96" class="tr"/><line x1="113" y1="106" x2="171" y2="106" class="tr"/><line x1="113" y1="116" x2="171" y2="116" class="tr"/><line x1="142" y1="124" x2="142" y2="50" class="dm"/><path d="M137,58 L142,48 L147,58" fill="none" stroke="var(--pink)" stroke-width="1.5"/><path d="M143.5,128 L171.0,128.0 A27.5,27.5 0 0 1 143.5,155.5" class="dr"/><path d="M215,128 L215.0,100.5 A27.5,27.5 0 0 1 242.5,128.0" class="dr"/><path d="M94,249 L121.5,249.0 A27.5,27.5 0 0 1 94.0,276.5" class="dr"/><path d="M149,249 L182.0,249.0 A33,33 0 0 1 149.0,282.0" class="dr"/><path d="M336,249 L369.0,249.0 A33,33 0 0 1 336.0,282.0" class="dr"/><path d="M281,381 L281.0,348.0 A33,33 0 0 1 314.0,381.0" class="dr"/><path d="M385.5,216 L352.5,216.0 A33,33 0 0 1 385.5,183.0" class="dr"/><text x="132.5" y="311" class="rn">Bedroom 1</text><text x="132.5" y="328" class="rs">15'0" × 12'0"</text><text x="300.2" y="311" class="rn">Bedroom 2</text><text x="300.2" y="328" class="rs">15'6" × 12'0"</text><text x="94" y="184.5" class="rn">Attached bath</text><text x="94" y="201.5" class="rs">8'0" × 11'0"</text><text x="242.5" y="80" class="rn">Bathroom</text><text x="242.5" y="97" class="rs">12'0" × 8'0"</text><text x="264.5" y="184.5" class="rn">Hall</text><text x="264.5" y="201.5" class="rs">22'6" × 11'0"</text><text x="201.2" y="427.6" class="rn">Balcony</text><text x="201.2" y="444.6" class="rs">27'6" × 9'0"</text><text x="142" y="138" class="rn">Stair up</text><text x="83" y="78" class="rs">terrace + tank</text><text x="217.8" y="509" class="rn">Lower sitout roof (existing)</text><text x="217.8" y="526" class="rs">not walkable</text><line x1="50" y1="22" x2="385.5" y2="22" class="dm"/><text x="217.75" y="16" class="dt">30'6"</text><line x1="28" y1="381" x2="28" y2="543.2" class="dm"/><text x="22" y="462.1" class="dt" transform="rotate(-90 22 462.1)">14'9" set back</text></svg>
 </section>
 </div>
 
@@ -152,7 +278,7 @@ tr.sum td{font-weight:600}
         <tr><td>Bedroom 2</td><td class="n">9'6" × 10'0"</td><td class="n">95</td></tr>
         <tr><td>Attached bath</td><td class="n">6'3" × 5'0"</td><td class="n">31</td></tr>
         <tr><td>Common bath</td><td class="n">9'6" × 10'0"</td><td class="n">95</td></tr>
-        <tr><td>Pooja + store (old stair space)</td><td class="n">11'6" × 11'3"</td><td class="n">129</td></tr>
+        <tr><td>Staircase (to first floor)</td><td class="n">11'6" × 11'3"</td><td class="n">129</td></tr>
         <tr class="floor"><td colspan="3">First floor (new)</td></tr>
         <tr><td>Bedroom 1</td><td class="n">15'0" × 12'0"</td><td class="n">180</td></tr>
         <tr><td>Attached bath</td><td class="n">8'0" × 11'0"</td><td class="n">88</td></tr>
@@ -160,7 +286,7 @@ tr.sum td{font-weight:600}
         <tr><td>Common bathroom</td><td class="n">12'0" × 8'0"</td><td class="n">96</td></tr>
         <tr><td>Hall / landing</td><td class="n">22'6" × 11'0"</td><td class="n">220</td></tr>
         <tr><td>Balcony</td><td class="n">27'6" × 9'0"</td><td class="n">260</td></tr>
-        <tr><td>Open terrace (above pooja + store)</td><td class="n">11'6" × 8'0"</td><td class="n">92</td></tr>
+        <tr><td>Open terrace + stair landing</td><td class="n">11'6" × 8'0"</td><td class="n">92</td></tr>
       </tbody>
     </table></div>
   </section>
@@ -183,7 +309,7 @@ tr.sum td{font-weight:600}
     <p class="lede">Kerala modern: teak and cane, brass touches, off-white walls, and one earthy accent wall per room. Press <b>Ground floor</b> on the model to see the furniture layout.</p>
     <p><b>Sitout.</b> Two cane chairs with a small teak table, a brass nilavilakku beside the main door, and potted plants at both front corners.</p>
     <p><b>Living hall.</b> A 3-seat sofa in mustard fabric along the left wall under the window, facing a low TV unit on a full-height teak slat panel. A jute rug and a teak coffee table sit between them. Add a gypsum ceiling with a wooden beam strip and warm cove lights.</p>
-    <p><b>Dining.</b> A 6-seat teak table centred in the space, with a single pendant light above it. The old stair corner becomes a small pooja space facing the dining, with a store behind it.</p>
+    <p><b>Dining.</b> A 6-seat teak table centred in the space, with a single pendant light above it. The staircase up to the first floor rises in the corner just behind it.</p>
     <p><b>Kitchen.</b> L-shaped modular counter along the back and right walls with a black granite top. Hob and chimney in the middle of the back wall, sink under the window side, wall cabinets above, and the fridge by the entrance.</p>
     <p><b>Bedroom 1.</b> Queen bed with a teak headboard against the back wall, a side table on each side, a 4'6" wardrobe next to the window, and a study table at the front window.</p>
     <p><b>Bedroom 2.</b> 4'6" × 6'6" bed against the kitchen wall with a sage green accent wall behind it, and a 5'6" wardrobe on the opposite wall.</p>
@@ -214,9 +340,11 @@ tr.sum td{font-weight:600}
   <h2>Before you build</h2>
   <ul>
     <li><b>Get the existing house checked first.</b> A structural engineer must confirm the ground floor walls and foundation can carry the new rooms. Line up the new walls with the ground floor walls below wherever possible; the new common bathroom sits right above the old one, so the drain pipes stack straight down.</li>
-    <li><b>Staircase:</b> the plan uses your existing outside staircase on the right. It arrives at a landing beside the new entry door into the first floor hall. The old inside stair space on the ground floor becomes a pooja room and store.</li>
-    <li><b>Roofs:</b> the main roof is a sloped RCC slab with clay tiles. The open terrace above the pooja + store needs fresh waterproofing and a slope to a drain. Keep the existing lower sitout roof at the front: clean off the moss, repair the hairline cracks, waterproof it with a slope, and fix clay tiles on its sloped edge so it matches the new roof. It is a thin verandah slab, so it should not be used as a walking area.</li>
-    <li><b>Water tank:</b> a 1,500 litre tank (one day's use for 5 people) on a 12 ft RCC stand at the back-left corner of the open terrace. The stand sits over existing ground floor walls, right next to the new first floor bathroom, so the pipes stay short. The tank base is about 5 ft above the upstairs shower, which gives usable pressure; add a small booster pump if you want a strong shower. From the front the tank stays hidden behind the new roof, and wooden slats screen the stand.</li>
+    <li><b>Staircase:</b> the stair is inside the house. A straight flight rises from the back-left corner of the ground floor and arrives at a small landing that opens into the first floor hall. Leave an opening in the first floor slab over the stair, with a railing around it.</li>
+    <li><b>Roofs:</b> the main roof is a sloped RCC slab with clay tiles. The small open terrace beside the stair needs fresh waterproofing and a slope to a drain. Keep the existing lower sitout roof at the front: clean off the moss, repair the hairline cracks, waterproof it with a slope, and fix clay tiles on its sloped edge so it matches the new roof. It is a thin verandah slab, so it should not be used as a walking area.</li>
+    <li><b>Water tank:</b> a 1,500 litre tank (one day's use for 5 people) on a 12 ft RCC stand on the small open terrace at the back-left, beside the stair. The stand sits over existing ground floor walls, right next to the new first floor bathroom, so the pipes stay short. The tank base is about 5 ft above the upstairs shower, which gives usable pressure; add a small booster pump if you want a strong shower. From the front the tank stays hidden behind the new roof, and wooden slats screen the stand.</li>
+    <li><b>Roof choice:</b> the model shows three roofs. The clay hip (shown) and clay gable cost about the same; a flat RCC roof with a parapet is roughly ₹4–5 lakh cheaper and more modern, but needs very good waterproofing for the coastal rain.</li>
+    <li><b>Balcony and front:</b> switch the balcony railing between wood, glass and steel grill in the viewer, and see the four front designs in the section above. Tell me which front you want and I will build it into the model and cost it.</li>
     <li><b>Permission:</b> get the plan approved by Byndoor Town Panchayat before starting.</li>
     <li><b>Coastal rain:</b> slope the balcony floor towards a drain, waterproof the open back terrace, and keep the wide roof overhangs shown in the model.</li>
   </ul>
@@ -384,10 +512,7 @@ palm(-26,-6,38,0.08); palm(-25,22,32,-0.06); palm(48,2,40,-0.05); palm(50,30,34,
 [[-17,-3],[-1,11],[25,37]].forEach(([a,b])=>box(b-a,2.2,0.2,mat.stone,X((a+b)/2),1.5,Z(64)+0.48,site));
 [16.5,21.5].forEach(x=>{box(4.9,4.6,0.3,mat.black,X(x),2.6,Z(64),site);box(1.2,4.6,0.36,mat.wood,X(x),2.6,Z(64),site);});
 [14,24].forEach(x=>{const l=new THREE.Mesh(new THREE.SphereGeometry(0.55,16,12),mat.lamp);l.position.set(X(x),5.6,Z(64));site.add(l);});
-// existing outside staircase (right side) up to a landing at first floor level
-for(let i=0;i<16;i++){const h=0.75*(i+1);box(3,h,1.25,mat.stair,X(32.25),h/2,Z(36.5-1.25*i-0.625),site);}
-box(3,0.5,5.5,mat.stair,X(32.25),11.75,Z(13.75),site);box(0.8,11.5,0.8,mat.stair,X(33.4),5.75,Z(11.4),site);
-for(let i=0;i<=8;i++){const y=36.5-2.5*i,h=0.75*Math.max(0,(36.5-y)/1.25)+3;box(0.15,3,0.15,mat.wood,X(33.65),h-1.5,Z(y),site);}
+// (the old outside staircase is removed; the stair is now inside the ground floor)
 {const car=new THREE.Group();box(6,2.6,13.5,mat.car,0,1.9,0,car);box(5.4,1.9,7,mat.car,0,4.1,0.5,car);
  box(5.5,1.4,6.6,mat.glass,0,4.1,0.5,car);[[-2.9,-4.2],[2.9,-4.2],[-2.9,4.2],[2.9,4.2]].forEach(([a,b])=>{const w=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.1,0.7,16),mat.black);w.rotation.z=Math.PI/2;w.position.set(a,1.1,b);car.add(w);});
  car.position.set(X(-6.5),0,Z(32));site.add(car);}
@@ -464,9 +589,11 @@ fb(13,20.4,14.4,21.8,0,2,fm.teak);fb(22.5,29.3,28,31.2,0,7,fm.wood);
 fb(28.8,20.5,30.1,22.6,0,1.4,fm.white);fb(23.2,21,24.4,22.6,2.6,0.5,fm.white);fb(23.15,20.9,23.25,22.7,3.6,2.2,mat.glass);
 fb(12.2,1,13.4,2.6,2.6,0.5,fm.white);fb(12.2,5,14.4,7.2,0,2.8,fm.white);
 fb(17.5,0.4,17.6,5.5,0,6.5,mat.glass);fb(21.5,8.3,22.9,10.6,0,1.4,fm.white);
-// pooja + store
-fb(3,5.8,8.5,6,0,7,fm.teak);fb(3,6,8.5,7.2,2.6,0.3,fm.teak);fb(3,6,8.5,7.2,5,0.3,fm.teak);fb(5.6,8.4,6,8.8,0,3,fm.brass);fb(5.3,8.1,6.3,9.1,3,0.15,fm.brass);
-fb(0.6,0.6,10.8,2,0,7,fm.wood);
+// internal staircase: a straight flight rising inside the ground floor (back-left) to the first floor
+(function(){const top=B+H+0.5,sx0=1.2,sx1=5.0,yb=10.2,yt=2.6,n=16,rise=(top-B)/n,run=(yb-yt)/n;
+  for(let i=0;i<n;i++){const h=rise*(i+1);box(sx1-sx0,h,run+0.25,mat.stair,X((sx0+sx1)/2),B+h/2,Z(yb-run*i-run/2),gGF);}
+  wall(sx0-0.35,yt-0.3,sx0-0.35,yb+0.3,B,top-B+0.5,0.4,mat.int,gGF);
+  for(let i=0;i<=n;i+=2){const f=i/n;box(0.14,2.2,0.14,mat.wood,X(sx1-0.25),B+rise*i+1.1,Z(yb-(yb-yt)*f),gGF);}})();
 [14,28].forEach(x=>fb(x,45.8,x+0.4,46.1,6.5,0.9,mat.lamp));
 // GF labels
 const LG=B+5;
@@ -478,7 +605,7 @@ label('Pooja + store',`11'6" × 11'3"`,5.8,8.5,LG,lGF);
 
 /* first floor (new) */
 const FS=0.5, FB=B+H+FS; // 12
-slab([[0,0],[23.5,0],[23.5,11.25],[30.5,11.25],[30.5,40],[0,40]],FB,FS,mat.slab,gFF);
+slab([[0,0],[23.5,0],[23.5,11.25],[30.5,11.25],[30.5,40],[0,40],[0,8],[6,8],[6,2],[0,2]],FB,FS,mat.slab,gFF);
 const g2=gFF;
 [[rect(0,19,15,31),mat.floor],[rect(15,19,30.5,31),mat.floor],[rect(0,8,8,19),mat.bath],[rect(8,8,23.5,19),mat.floor],[rect(23.5,12,30.5,19),mat.floor],
  [rect(11.5,0,23.5,8),mat.bath],[rect(0,31,27.5,40),mat.balc],[rect(27.5,31,30.5,35),mat.balc]].forEach(([p,m])=>slab(p,FB+0.05,0.04,m,g2));
@@ -496,35 +623,56 @@ lint(4,19,6.5,19,i1,t); lint(9,19,12,19,i1,t); lint(26,19,29,19,i1,t); wall(15,1
 function rail(x1,y1,x2,y2,base,g){wall(x1,y1,x2,y2,base,1,0.6,e,g);wall(x1,y1,x2,y2,base+3.2,0.25,0.45,mat.wood,g);
   const L=Math.abs(x2-x1)+Math.abs(y2-y1),n=Math.floor(L/0.6);
   for(let i=1;i<n;i++){const f=i/n;box(0.15,2.2,0.15,mat.wood,X(x1+(x2-x1)*f),base+2.1,Z(y1+(y2-y1)*f),g);}}
-rail(1.6,40,24.5,40,FB,g2); rail(0,31,0,38.4,FB,g2);
+function railGlass(x1,y1,x2,y2,base,g){wall(x1,y1,x2,y2,base,0.6,0.5,mat.ext,g);
+  const horiz=y1===y2,L=horiz?Math.abs(x2-x1):Math.abs(y2-y1),d=horiz?[L,2.6,0.12]:[0.12,2.6,L];
+  box(d[0],d[1],d[2],mat.glass,X((x1+x2)/2),base+1.9,Z((y1+y2)/2),g);
+  wall(x1,y1,x2,y2,base+3.2,0.22,0.3,mat.wood,g);}
+function railGrill(x1,y1,x2,y2,base,g){wall(x1,y1,x2,y2,base,0.9,0.5,mat.ext,g);
+  wall(x1,y1,x2,y2,base+3.1,0.2,0.4,mat.black,g);
+  const horiz=y1===y2,L=horiz?Math.abs(x2-x1):Math.abs(y2-y1),n=Math.floor(L/0.45);
+  for(let i=1;i<n;i++){const f=i/n;box(0.08,2.1,0.08,mat.black,X(x1+(x2-x1)*f),base+1.95,Z(y1+(y2-y1)*f),g);}}
+const balWood=new THREE.Group(),balGlass=new THREE.Group(),balGrill=new THREE.Group();
+g2.add(balWood,balGlass,balGrill);
+rail(1.6,40,24.5,40,FB,balWood); rail(0,31,0,38.4,FB,balWood);
+railGlass(1.6,40,24.5,40,FB,balGlass); railGlass(0,31,0,38.4,FB,balGlass);
+railGrill(1.6,40,24.5,40,FB,balGrill); railGrill(0,31,0,38.4,FB,balGrill);
+balGlass.visible=balGrill.visible=false;
 box(3,H,5.5,mat.stone,X(29),FB+H/2,Z(37.75),g2);
 box(1.6,H,1.6,mat.stone,X(0.8),FB+H/2,Z(39.2),g2);
 for(let i=0;i<6;i++) box(0.35,H,0.5,mat.wood,X(24.8+i*0.5),FB+H/2,Z(39.6),g2);
 [[6.5,31.3],[18,31.3]].forEach(([x,y])=>box(0.4,0.9,0.3,mat.lamp,X(x),FB+7.6,Z(y),g2));
 // open terrace above pooja + store
 [[0,0,11.5,0],[0,0,0,8]].forEach(p=>wall(...p,FB,2.8,0.5,e,g2));
-// water tank: 1,500 L on a 12 ft RCC stand over the back-left corner walls
-const TS=12, TB=FB+TS;
-[[0.6,0.6],[5.4,0.6],[0.6,5.4],[5.4,5.4]].forEach(([x,y])=>box(0.75,TS,0.75,mat.slab,X(x),FB+TS/2,Z(y),g2));
-slab(rect(-0.3,-0.3,6.3,6.3),TB+0.5,0.5,mat.slab,g2);
-for(let i=1;i<TS;i+=1.1){box(5.2,0.35,0.15,mat.wood,X(3),FB+i,Z(5.75),g2);box(0.15,0.35,5.2,mat.wood,X(5.75),FB+i,Z(3),g2);}
-const tank=new THREE.Mesh(new THREE.CylinderGeometry(2.4,2.4,4.6,24),mat.tank);tank.position.set(X(3),TB+0.5+2.3,Z(3));tank.castShadow=true;g2.add(tank);
-const lid=new THREE.Mesh(new THREE.CylinderGeometry(0.8,0.8,0.3,16),mat.tank);lid.position.set(X(3),TB+5.25,Z(3));g2.add(lid);
-box(0.12,TS+0.5,0.12,mat.black,X(6.5),FB+(TS+0.5)/2,Z(2.2),g2);box(0.12,TS+0.5,0.12,mat.black,X(6.5),FB+(TS+0.5)/2,Z(3.8),g2);
-for(let i=1;i<=TS;i++)box(0.1,0.1,1.6,mat.black,X(6.5),FB+i,Z(3),g2);
+// water tank: 1,500 L on a 12 ft RCC stand on the open terrace beside the stair
+const TS=12, TB=FB+TS, TKX=8.75, TKY=3.6;
+[[7,1],[10.5,1],[7,6.2],[10.5,6.2]].forEach(([x,y])=>box(0.75,TS,0.75,mat.slab,X(x),FB+TS/2,Z(y),g2));
+slab(rect(6.3,0.3,11.2,6.9),TB+0.5,0.5,mat.slab,g2);
+for(let i=1;i<TS;i+=1.1){box(4.2,0.35,0.15,mat.wood,X(TKX),FB+i,Z(6.4),g2);box(0.15,0.35,5.6,mat.wood,X(10.9),FB+i,Z(TKY),g2);}
+const tank=new THREE.Mesh(new THREE.CylinderGeometry(2.1,2.1,4.4,24),mat.tank);tank.position.set(X(TKX),TB+0.5+2.2,Z(TKY));tank.castShadow=true;g2.add(tank);
+const lid=new THREE.Mesh(new THREE.CylinderGeometry(0.7,0.7,0.3,16),mat.tank);lid.position.set(X(TKX),TB+5.0,Z(TKY));g2.add(lid);
+box(0.12,TS+0.5,0.12,mat.black,X(11.4),FB+(TS+0.5)/2,Z(2.8),g2);box(0.12,TS+0.5,0.12,mat.black,X(11.4),FB+(TS+0.5)/2,Z(4.4),g2);
+for(let i=1;i<=TS;i++)box(0.1,0.1,2,mat.black,X(11.4),FB+i,Z(TKY),g2);
 const LF=FB+5;
 label('Bedroom 1',`15'0" × 12'0"`,7.5,25,LF,lFF); label('Bedroom 2',`15'6" × 12'0"`,22.75,25,LF,lFF);
 label('Attached bath',`8'0" × 11'0"`,4,13.5,LF,lFF); label('Bathroom',`12'0" × 8'0"`,17.5,4,LF,lFF); label('Hall',`22'6" × 11'0"`,19.5,13.5,LF,lFF);
-label('Balcony',`27'6" × 9'0"`,13.75,35.5,LF-2,lFF); label('Terrace',`11'6" × 8'0"`,9,5,FB+4,lFF); label('Water tank',`1,500 L on 12' stand`,3,3,TB+7,lFF);
-label('Outside stair','existing',32.25,26,FB+1,lFF);
+label('Balcony',`27'6" × 9'0"`,13.75,35.5,LF-2,lFF); label('Stair up','from ground floor',3,5.5,FB+4,lFF); label('Water tank',`1,500 L on 12' stand`,8.75,3.6,TB+7,lFF);
 
 /* roofs */
 const R=FB+H, RT=R+0.6;
 slab(rect(0,8,23.5,31),RT,0.6,mat.slab,gRoof);slab(rect(23.5,12,30.5,31),RT,0.6,mat.slab,gRoof);slab(rect(11.5,0,23.5,8),RT,0.6,mat.slab,gRoof);
-hip(-2,6,32.5,38.5,RT,0.6,gRoof);
-hip(9.5,-2,25.5,12.5,RT,0.6,gRoof);
-gable(17.5,26,32.5,39,RT,0.6,gRoof);
-for(let x=1.5;x<=30;x+=3.5){const l=new THREE.Mesh(new THREE.CylinderGeometry(0.25,0.25,0.15,12),mat.lamp);l.position.set(X(x),RT+0.25,Z(37.5));gRoof.add(l);}
+// three roof designs you can switch in the viewer
+const roofHip=new THREE.Group(), roofGable=new THREE.Group(), roofFlat=new THREE.Group();
+gRoof.add(roofHip,roofGable,roofFlat);
+// A — clay hip roof with a small lattice gable over the balcony
+hip(-2,6,32.5,38.5,RT,0.6,roofHip);
+hip(9.5,-2,25.5,12.5,RT,0.6,roofHip);
+gable(17.5,26,32.5,39,RT,0.6,roofHip);
+for(let x=1.5;x<=30;x+=3.5){const l=new THREE.Mesh(new THREE.CylinderGeometry(0.25,0.25,0.15,12),mat.lamp);l.position.set(X(x),RT+0.25,Z(37.5));roofHip.add(l);}
+// B — clay gable (Mangalore-tile pitched roof, gable ends to the sides)
+gable(-2,-2,32.5,38.5,RT,0.42,roofGable);
+// C — flat RCC roof with a parapet
+[[0,8,11.5,8],[11.5,8,11.5,0],[11.5,0,23.5,0],[23.5,0,23.5,12],[23.5,12,30.5,12],[30.5,12,30.5,31],[30.5,31,0,31],[0,31,0,8]].forEach(w=>wall(...w,RT+0.6,2.6,0.5,mat.ext,roofFlat));
+roofGable.visible=roofFlat.visible=false;
 // lower tile roof wrapping the ground floor (front + left over car porch)
 const LS=0.35, L0=B+H+0.8;
 const fH=(x,y)=>L0-LS*(y-40), lH=(x,y)=>L0+LS*x;
@@ -594,6 +742,16 @@ document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',(
 document.querySelectorAll('[data-col]').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('[data-col]').forEach(x=>x.setAttribute('aria-pressed',x===b));
   mat.ext.color.set(b.dataset.col);
+}));
+const roofGroups={hip:roofHip,gable:roofGable,flat:roofFlat};
+document.querySelectorAll('[data-roof]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[data-roof]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  for(const k in roofGroups)roofGroups[k].visible=(k===b.dataset.roof);
+}));
+const balGroups={wood:balWood,glass:balGlass,grill:balGrill};
+document.querySelectorAll('[data-bal]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[data-bal]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  for(const k in balGroups)balGroups[k].visible=(k===b.dataset.bal);
 }));
 const spin=document.getElementById('spin');
 spin.addEventListener('click',()=>{controls.autoRotate=!controls.autoRotate;spin.setAttribute('aria-pressed',controls.autoRotate);});
