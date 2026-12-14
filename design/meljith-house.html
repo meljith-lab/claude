@@ -1,0 +1,612 @@
+<title>Meljith house renovation</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="A home renovation design for a single-storey house in Byndoor, Karnataka, turned into a two-storey Kerala-style home. Rotate the 3D model, switch wall colours, view each floor, and read the floor plans, room schedule and a build budget in Indian rupees. A buildable renovation plan and cost estimate.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Hind:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  --bg:#F3F5F1; --surface:#FFFFFF; --ink:#1E2B24; --muted:#5C6B62; --line:#D5DCD4;
+  --leaf:#2F5A43; --pink:#D94A82; --laterite:#9A4A2E; --sky:#DCE7E3;
+  --display:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --body:'Hind',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#141C18; --surface:#1C2621; --ink:#E7EEE9; --muted:#9FB0A6; --line:#2E3B34;
+    --leaf:#7FBF9A; --pink:#EE77A6; --laterite:#D88A6C; --sky:#1D2A25;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141C18; --surface:#1C2621; --ink:#E7EEE9; --muted:#9FB0A6; --line:#2E3B34;
+  --leaf:#7FBF9A; --pink:#EE77A6; --laterite:#D88A6C; --sky:#1D2A25;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+header{padding:36px 0 18px}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(30px,5vw,52px);line-height:1.02;letter-spacing:-.02em;margin:0 0 10px}
+h1 span{display:block;font-weight:500;color:var(--muted);font-size:.5em;letter-spacing:0;margin-top:8px}
+h2{font-family:var(--display);font-weight:700;font-size:26px;letter-spacing:-.01em;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+.lede{color:var(--muted)}
+
+/* viewer */
+.viewer{position:relative;height:min(72vh,680px);min-height:400px;border-radius:22px;overflow:hidden;background:var(--sky);border:1px solid var(--line)}
+#stage{position:absolute;inset:0}
+#stage canvas{display:block;width:100%;height:100%;touch-action:none}
+.controls{position:absolute;left:14px;right:14px;bottom:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;pointer-events:none}
+.controls>*{pointer-events:auto}
+.seg{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px;gap:2px;box-shadow:0 6px 20px rgba(20,40,30,.12)}
+.seg button{font:600 15px var(--body);color:var(--ink);background:transparent;border:0;border-radius:999px;padding:8px 14px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--leaf);color:var(--surface)}
+.swatches{display:inline-flex;gap:8px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;color:var(--muted);box-shadow:0 6px 20px rgba(20,40,30,.12)}
+.sw{width:24px;height:24px;border-radius:50%;border:2px solid var(--surface);outline:1px solid var(--line);cursor:pointer;padding:0}
+.sw[aria-pressed="true"]{outline:2px solid var(--ink)}
+.hint{position:absolute;top:14px;left:14px;background:var(--surface);color:var(--muted);font-size:14px;border-radius:999px;padding:5px 12px;border:1px solid var(--line)}
+button:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+
+/* figures */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin:22px 0 40px}
+.facts div{background:var(--surface);padding:14px 16px}
+.facts b{display:block;font-family:var(--display);font-size:24px;font-weight:700}
+.facts small{color:var(--muted);font-size:14px}
+
+.grid{display:grid;grid-template-columns:1fr 1.25fr;gap:28px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px}
+.rec{border:1px solid var(--line);border-left:5px solid var(--pink);border-radius:16px;background:var(--surface);padding:20px 22px;margin:0 0 34px}
+.rec h2{color:var(--pink);margin-bottom:8px}.rec p{max-width:72ch;margin:0}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--muted);font-size:14px}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.floor td{font-family:var(--display);font-weight:700;padding-top:16px;border-bottom:2px solid var(--ink)}
+tr.sum td{font-weight:600}
+
+.total{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;margin:18px 0 6px}
+.total b{font-family:var(--display);font-size:clamp(38px,6vw,56px);line-height:1;color:var(--pink);letter-spacing:-.02em}
+.total span{color:var(--muted)}
+.opts{display:flex;flex-direction:column;gap:12px;margin:12px 0 4px}
+.opts .seg{box-shadow:none;flex-wrap:wrap;border-radius:16px}
+.opts .seg button{border-radius:12px}
+.notes{margin:44px 0 60px}
+.notes ul{padding-left:20px;margin:0;max-width:75ch}
+.notes li{margin-bottom:10px}
+.notes h2{margin-bottom:14px}
+.foot{color:var(--muted);font-size:14px;margin-top:14px}
+</style>
+<div class="wrap">
+<header>
+  <h1>Meljith house renovation<span>Your plan, built as a two-storey Kerala home — Byndoor</span></h1>
+  <p class="lede">This is the design I recommend you build from your plan. The ground floor stays as drawn; a lighter new first floor goes on top with two bedrooms, two bathrooms, a hall and a deep front balcony, under a clay-tile Kerala roof. Drag to turn the model, pinch or scroll to zoom, switch the wall colour, and use <b>Top view</b> to see the roof.</p>
+</header>
+
+<section class="viewer" aria-label="3D model of the house">
+  <div id="stage"></div>
+  <div class="hint" id="hint">Loading model…</div>
+  <div class="controls">
+    <div class="seg" role="group" aria-label="View">
+      <button data-view="whole" aria-pressed="true">Whole house</button>
+      <button data-view="gf" aria-pressed="false">Ground floor</button>
+      <button data-view="ff" aria-pressed="false">First floor</button>
+      <button data-view="top" aria-pressed="false">Top view</button>
+    </div>
+    <div class="swatches" role="group" aria-label="Wall colour">Walls
+      <button class="sw" data-col="#F4F2ED" style="background:#F4F2ED" aria-label="Kerala white" aria-pressed="true"></button>
+      <button class="sw" data-col="#E0558C" style="background:#E0558C" aria-label="Pink, like now" aria-pressed="false"></button>
+      <button class="sw" data-col="#C7D3B5" style="background:#C7D3B5" aria-label="Sage green" aria-pressed="false"></button>
+      <button class="sw" data-col="#E9C98E" style="background:#E9C98E" aria-label="Sand yellow" aria-pressed="false"></button>
+    </div>
+    <div class="seg" role="group" aria-label="Spin"><button id="spin" aria-pressed="false">Auto-rotate</button></div>
+    <div class="seg" role="group" aria-label="Lighting"><button id="night" aria-pressed="false">Evening lights</button></div>
+  </div>
+</section>
+
+<div class="facts">
+  <div><b>1,317 sq ft</b><small>Ground floor (existing)</small></div>
+  <div><b>770 sq ft</b><small>New first floor rooms</small></div>
+  <div><b>260 sq ft</b><small>First floor balcony</small></div>
+  <div><b>2 bed + 2 bath</b><small>Upstairs, with hall</small></div>
+  <div><b>Clay tile roofs</b><small>Hip roof with lattice gable</small></div>
+</div>
+
+<section class="rec">
+  <h2>Why this version</h2>
+  <p>Your drawing shows a full first floor reached by an inside staircase. On an existing single-storey house that is close to a rebuild: it loads every ground-floor wall, needs new footings and columns, and the inside stair takes a room off the ground floor. This design keeps the same rooms but lands them more lightly — the new floor sits back from the front, reuses the outside staircase you already have, and leaves the old stair space as a pooja room and store. You still get two real bedrooms, two baths, a hall and a 260&nbsp;sq&nbsp;ft balcony upstairs, for about <b>₹26 lakh</b> instead of a near-rebuild, with the coastal roof and wide overhangs built in. If you would rather have the bigger full-footprint first floor exactly as your drawing shows, I can draw and cost that version too.</p>
+</section>
+
+<section class="panel" style="margin-bottom:28px">
+  <h2>First floor plan (top view)</h2>
+  <p class="lede">The new floor is pushed to the back of the house: its front wall sits 14'9" behind the front edge, with a deep 9 ft balcony and the existing lower sitout roof in front of it. The back-left corner above the pooja + store stays as an open terrace for the water tank. You reach the floor by the outside staircase you already have.</p>
+  <svg viewBox="0 0 441.5 563.2" role="img" aria-label="Top view floor plan of the new first floor" style="width:100%;max-width:600px;display:block;margin:0 auto">
+<style>.we{stroke:var(--ink);stroke-width:7;stroke-linecap:square}.wi{stroke:var(--ink);stroke-width:4;stroke-linecap:square}
+.wn{stroke:#5B9BB5;stroke-width:4}.bal{fill:none;stroke:var(--laterite);stroke-width:2.5;stroke-dasharray:6 4}
+.ter{fill:var(--sky);stroke:var(--muted);stroke-width:1.5;stroke-dasharray:4 4}.tank{fill:var(--surface);stroke:var(--muted);stroke-width:1.5}
+.low{fill:var(--line);opacity:.6}.stone{fill:#8A847B}.st{fill:none;stroke:var(--muted);stroke-width:1.5}.tr{stroke:var(--muted);stroke-width:1}
+.dr{fill:none;stroke:var(--muted);stroke-width:1.2}.rn{font:600 13px Hind,system-ui,sans-serif;fill:var(--ink);text-anchor:middle}
+.rs{font:11.5px Hind,system-ui,sans-serif;fill:var(--muted);text-anchor:middle}.dm{stroke:var(--pink);stroke-width:1.2}
+.dt{font:600 12px Hind,system-ui,sans-serif;fill:var(--pink);text-anchor:middle}</style>
+<rect x="50" y="40" width="126.5" height="88" class="ter"/><circle cx="83" cy="73" r="26.4" class="tank"/><rect x="50" y="480" width="335.5" height="63.2" class="low"/><line x1="50" y1="128" x2="143.5" y2="128" class="we"/><line x1="171" y1="128" x2="176.5" y2="128" class="we"/><line x1="176.5" y1="40" x2="176.5" y2="128" class="we"/><line x1="176.5" y1="40" x2="308.5" y2="40" class="we"/><line x1="308.5" y1="40" x2="308.5" y2="172" class="we"/><line x1="308.5" y1="172" x2="385.5" y2="172" class="we"/><line x1="50" y1="128" x2="50" y2="381" class="we"/><line x1="385.5" y1="172" x2="385.5" y2="183" class="we"/><line x1="385.5" y1="216" x2="385.5" y2="381" class="we"/><line x1="50" y1="381" x2="281" y2="381" class="we"/><line x1="314" y1="381" x2="385.5" y2="381" class="we"/><line x1="138" y1="128" x2="138" y2="249" class="wi"/><line x1="176.5" y1="128" x2="215" y2="128" class="wi"/><line x1="242.5" y1="128" x2="308.5" y2="128" class="wi"/><line x1="50" y1="249" x2="94" y2="249" class="wi"/><line x1="121.5" y1="249" x2="149" y2="249" class="wi"/><line x1="182" y1="249" x2="336" y2="249" class="wi"/><line x1="369" y1="249" x2="385.5" y2="249" class="wi"/><line x1="215" y1="249" x2="215" y2="381" class="wi"/><line x1="50" y1="172" x2="50" y2="194" class="wn"/><line x1="50" y1="293" x2="50" y2="337" class="wn"/><line x1="385.5" y1="293" x2="385.5" y2="337" class="wn"/><line x1="226" y1="40" x2="259" y2="40" class="wn"/><line x1="94" y1="381" x2="149" y2="381" class="wn"/><path d="M50,381 H385.5 V425 H352.5 V480 H50 Z" class="bal"/><rect x="352.5" y="425" width="33.0" height="60.5" class="stone"/><rect x="50" y="462.4" width="17.6" height="17.6" class="stone"/><rect x="388.2" y="161" width="33.0" height="280.5" class="st"/><line x1="388.2" y1="221.5" x2="421.2" y2="221.5" class="tr"/><line x1="388.2" y1="235.2" x2="421.2" y2="235.2" class="tr"/><line x1="388.2" y1="249.0" x2="421.2" y2="249.0" class="tr"/><line x1="388.2" y1="262.8" x2="421.2" y2="262.8" class="tr"/><line x1="388.2" y1="276.5" x2="421.2" y2="276.5" class="tr"/><line x1="388.2" y1="290.2" x2="421.2" y2="290.2" class="tr"/><line x1="388.2" y1="304.0" x2="421.2" y2="304.0" class="tr"/><line x1="388.2" y1="317.8" x2="421.2" y2="317.8" class="tr"/><line x1="388.2" y1="331.5" x2="421.2" y2="331.5" class="tr"/><line x1="388.2" y1="345.2" x2="421.2" y2="345.2" class="tr"/><line x1="388.2" y1="359.0" x2="421.2" y2="359.0" class="tr"/><line x1="388.2" y1="372.8" x2="421.2" y2="372.8" class="tr"/><line x1="388.2" y1="386.5" x2="421.2" y2="386.5" class="tr"/><line x1="388.2" y1="400.2" x2="421.2" y2="400.2" class="tr"/><line x1="388.2" y1="414.0" x2="421.2" y2="414.0" class="tr"/><line x1="388.2" y1="427.8" x2="421.2" y2="427.8" class="tr"/><line x1="388.2" y1="441.5" x2="421.2" y2="441.5" class="tr"/><path d="M143.5,128 L171.0,128.0 A27.5,27.5 0 0 1 143.5,155.5" class="dr"/><path d="M215,128 L215.0,100.5 A27.5,27.5 0 0 1 242.5,128.0" class="dr"/><path d="M94,249 L121.5,249.0 A27.5,27.5 0 0 1 94.0,276.5" class="dr"/><path d="M149,249 L182.0,249.0 A33,33 0 0 1 149.0,282.0" class="dr"/><path d="M336,249 L369.0,249.0 A33,33 0 0 1 336.0,282.0" class="dr"/><path d="M281,381 L281.0,348.0 A33,33 0 0 1 314.0,381.0" class="dr"/><path d="M385.5,216 L352.5,216.0 A33,33 0 0 1 385.5,183.0" class="dr"/><text x="132.5" y="311" class="rn">Bedroom 1</text><text x="132.5" y="328" class="rs">15'0" × 12'0"</text><text x="300.2" y="311" class="rn">Bedroom 2</text><text x="300.2" y="328" class="rs">15'6" × 12'0"</text><text x="94" y="184.5" class="rn">Attached bath</text><text x="94" y="201.5" class="rs">8'0" × 11'0"</text><text x="242.5" y="80" class="rn">Bathroom</text><text x="242.5" y="97" class="rs">12'0" × 8'0"</text><text x="264.5" y="184.5" class="rn">Hall</text><text x="264.5" y="201.5" class="rs">22'6" × 11'0"</text><text x="201.2" y="427.6" class="rn">Balcony</text><text x="201.2" y="444.6" class="rs">27'6" × 9'0"</text><text x="145.7" y="94.3" class="rn">Terrace</text><text x="145.7" y="111.3" class="rs">11'6" × 8'0"</text><text x="217.8" y="509" class="rn">Lower sitout roof (existing)</text><text x="217.8" y="526" class="rs">not walkable</text><text x="404.8" y="304" class="rs" transform="rotate(-90 404.8 304)">Outside stair (existing)</text><line x1="50" y1="22" x2="385.5" y2="22" class="dm"/><text x="217.75" y="16" class="dt">30'6"</text><line x1="28" y1="381" x2="28" y2="543.2" class="dm"/><text x="22" y="462.1" class="dt" transform="rotate(-90 22 462.1)">14'9" set back</text></svg>
+</section>
+</div>
+
+<div class="grid">
+  <section class="panel">
+    <h2>Room schedule</h2>
+    <p class="lede">Ground floor sizes from your drawing; first floor is the new small design.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Room</th><th class="n">Size</th><th class="n">sq ft</th></tr></thead>
+      <tbody>
+        <tr class="floor"><td colspan="3">Ground floor</td></tr>
+        <tr><td>Sitout</td><td class="n">11'6" × 6'6"</td><td class="n">75</td></tr>
+        <tr><td>Living hall</td><td class="n">10'3" × 16'0"</td><td class="n">164</td></tr>
+        <tr><td>Dining</td><td class="n">10'3" × 8'6"</td><td class="n">87</td></tr>
+        <tr><td>Kitchen</td><td class="n">17'0" × 8'6"</td><td class="n">145</td></tr>
+        <tr><td>Bedroom 1</td><td class="n">17'0" × 11'6"</td><td class="n">196</td></tr>
+        <tr><td>Bedroom 2</td><td class="n">9'6" × 10'0"</td><td class="n">95</td></tr>
+        <tr><td>Attached bath</td><td class="n">6'3" × 5'0"</td><td class="n">31</td></tr>
+        <tr><td>Common bath</td><td class="n">9'6" × 10'0"</td><td class="n">95</td></tr>
+        <tr><td>Pooja + store (old stair space)</td><td class="n">11'6" × 11'3"</td><td class="n">129</td></tr>
+        <tr class="floor"><td colspan="3">First floor (new)</td></tr>
+        <tr><td>Bedroom 1</td><td class="n">15'0" × 12'0"</td><td class="n">180</td></tr>
+        <tr><td>Attached bath</td><td class="n">8'0" × 11'0"</td><td class="n">88</td></tr>
+        <tr><td>Bedroom 2</td><td class="n">15'6" × 12'0"</td><td class="n">186</td></tr>
+        <tr><td>Common bathroom</td><td class="n">12'0" × 8'0"</td><td class="n">96</td></tr>
+        <tr><td>Hall / landing</td><td class="n">22'6" × 11'0"</td><td class="n">220</td></tr>
+        <tr><td>Balcony</td><td class="n">27'6" × 9'0"</td><td class="n">260</td></tr>
+        <tr><td>Open terrace (above pooja + store)</td><td class="n">11'6" × 8'0"</td><td class="n">92</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="panel">
+    <h2>Cost estimate</h2>
+    <p class="lede">New work only, standard quality, Udupi district contractor rates (material + labour), late 2026.</p>
+    <div class="total"><b>₹26.0 lakh</b><span>basic about ₹21.5 lakh, premium about ₹33 lakh</span></div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Item</th><th class="n">Qty</th><th class="n">Amount (₹)</th></tr></thead>
+      <tbody><tr><td>New first floor rooms (walls, columns, roof slab, floors, doors, windows, wiring, plumbing, paint)</td><td class="n">770 sq ft</td><td class="n">14,63,000</td></tr><tr><td>Balcony finish, waterproofing, wooden railing</td><td class="n">260 sq ft</td><td class="n">1,56,000</td></tr><tr><td>Sloped RCC main roof with clay tiles (extra over flat)</td><td class="n">≈ 1,450 sq ft</td><td class="n">5,07,500</td></tr><tr><td>Front details: stone cladding, wooden fins, lattice gable, wall lights</td><td class="n">lump sum</td><td class="n">75,000</td></tr><tr><td>Water tank: 1,500 L tank on 12 ft RCC stand with wooden screen, ladder, plumbing</td><td class="n">lump sum</td><td class="n">1,00,000</td></tr><tr><td>Existing front sitout roof: clean moss, repair cracks, waterproof, clay tile edge, round pillar</td><td class="n">lump sum</td><td class="n">45,000</td></tr><tr><td>Engineer, drawings, approval (3%)</td><td></td><td class="n">70,395</td></tr><tr><td>Contingency (8%)</td><td></td><td class="n">1,87,720</td></tr><tr class="sum"><td>Total</td><td></td><td class="n">26,04,615</td></tr></tbody>
+    </table></div>
+    <p class="foot">Not included: the front compound wall with stone cladding and the new gate shown in your image (about ₹3–4 lakh), first floor furniture, and the ground floor interior (about ₹8 lakh, below).</p>
+  </section>
+</div>
+
+<section class="grid" style="margin-top:28px">
+  <section class="panel">
+    <h2>Ground floor interior</h2>
+    <p class="lede">Kerala modern: teak and cane, brass touches, off-white walls, and one earthy accent wall per room. Press <b>Ground floor</b> on the model to see the furniture layout.</p>
+    <p><b>Sitout.</b> Two cane chairs with a small teak table, a brass nilavilakku beside the main door, and potted plants at both front corners.</p>
+    <p><b>Living hall.</b> A 3-seat sofa in mustard fabric along the left wall under the window, facing a low TV unit on a full-height teak slat panel. A jute rug and a teak coffee table sit between them. Add a gypsum ceiling with a wooden beam strip and warm cove lights.</p>
+    <p><b>Dining.</b> A 6-seat teak table centred in the space, with a single pendant light above it. The old stair corner becomes a small pooja space facing the dining, with a store behind it.</p>
+    <p><b>Kitchen.</b> L-shaped modular counter along the back and right walls with a black granite top. Hob and chimney in the middle of the back wall, sink under the window side, wall cabinets above, and the fridge by the entrance.</p>
+    <p><b>Bedroom 1.</b> Queen bed with a teak headboard against the back wall, a side table on each side, a 4'6" wardrobe next to the window, and a study table at the front window.</p>
+    <p><b>Bedroom 2.</b> 4'6" × 6'6" bed against the kitchen wall with a sage green accent wall behind it, and a 5'6" wardrobe on the opposite wall.</p>
+    <p><b>Bathrooms.</b> In the attached bath, a wall-hung WC, compact basin and mirror cabinet. In the large common bath, a glass shower partition, the toilet in the far corner, and the washing machine near the basin.</p>
+  </section>
+  <section class="panel">
+    <h2>Interior cost</h2>
+    <p class="lede">Standard quality, using your existing floors and walls.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Room</th><th>Main items</th><th class="n">Amount (₹)</th></tr></thead>
+      <tbody>
+        <tr><td>Sitout</td><td>Cane chairs, table, brass lamp, plants</td><td class="n">20,000</td></tr>
+        <tr><td>Living hall</td><td>Sofa, TV unit + teak panel, rug, gypsum ceiling, lights, curtains</td><td class="n">1,45,000</td></tr>
+        <tr><td>Dining</td><td>6-seat table, pendant light, small crockery shelf</td><td class="n">80,000</td></tr>
+        <tr><td>Kitchen</td><td>L-shaped modular kitchen, granite top, hob + chimney</td><td class="n">2,20,000</td></tr>
+        <tr><td>Bedroom 1</td><td>Queen bed, mattress, wardrobe, side tables, study table, curtains</td><td class="n">1,46,000</td></tr>
+        <tr><td>Bedroom 2</td><td>Bed, mattress, wardrobe, side table, curtains</td><td class="n">96,000</td></tr>
+        <tr><td>Bathrooms</td><td>Shower glass, mirror cabinets, accessories</td><td class="n">60,000</td></tr>
+        <tr><td>Paint</td><td>Accent walls and touch-up</td><td class="n">25,000</td></tr>
+        <tr class="sum"><td>Total</td><td></td><td class="n">7,92,000</td></tr>
+      </tbody>
+    </table></div>
+    <p class="foot">Basic finishes (laminate wardrobes, readymade furniture) come to about ₹5 lakh. Premium (veneer, solid teak, branded kitchen) comes to about ₹12 lakh. Fans, appliances and the TV are not included.</p>
+  </section>
+</section>
+
+<section class="notes">
+  <h2>Before you build</h2>
+  <ul>
+    <li><b>Get the existing house checked first.</b> A structural engineer must confirm the ground floor walls and foundation can carry the new rooms. Line up the new walls with the ground floor walls below wherever possible; the new common bathroom sits right above the old one, so the drain pipes stack straight down.</li>
+    <li><b>Staircase:</b> the plan uses your existing outside staircase on the right. It arrives at a landing beside the new entry door into the first floor hall. The old inside stair space on the ground floor becomes a pooja room and store.</li>
+    <li><b>Roofs:</b> the main roof is a sloped RCC slab with clay tiles. The open terrace above the pooja + store needs fresh waterproofing and a slope to a drain. Keep the existing lower sitout roof at the front: clean off the moss, repair the hairline cracks, waterproof it with a slope, and fix clay tiles on its sloped edge so it matches the new roof. It is a thin verandah slab, so it should not be used as a walking area.</li>
+    <li><b>Water tank:</b> a 1,500 litre tank (one day's use for 5 people) on a 12 ft RCC stand at the back-left corner of the open terrace. The stand sits over existing ground floor walls, right next to the new first floor bathroom, so the pipes stay short. The tank base is about 5 ft above the upstairs shower, which gives usable pressure; add a small booster pump if you want a strong shower. From the front the tank stays hidden behind the new roof, and wooden slats screen the stand.</li>
+    <li><b>Permission:</b> get the plan approved by Byndoor Town Panchayat before starting.</li>
+    <li><b>Coastal rain:</b> slope the balcony floor towards a drain, waterproof the open back terrace, and keep the wide roof overhangs shown in the model.</li>
+  </ul>
+</section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+
+/* ---------------- 3D ---------------- */
+(function(){
+const hint=document.getElementById('hint');
+if(!window.THREE || !THREE.OrbitControls){hint.textContent='3D view could not load. Check your connection and reload.';return;}
+const stage=document.getElementById('stage');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const dark=matchMedia('(prefers-color-scheme: dark)').matches && document.documentElement.dataset.theme!=='light';
+
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(dark?0x1d2a25:0xdce7e3);
+scene.fog=new THREE.Fog(scene.background, 160, 320);
+const camera=new THREE.PerspectiveCamera(40,1,0.5,800);
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputEncoding=THREE.sRGBEncoding;
+stage.appendChild(renderer.domElement);
+const controls=new THREE.OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true; controls.maxPolarAngle=Math.PI*0.49; controls.minDistance=15; controls.maxDistance=200;
+controls.autoRotateSpeed=0.7;
+
+const hemi=new THREE.HemisphereLight(0xeef4f6,0x5d7046,0.75);scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xfff1dc,0.9);
+sun.position.set(45,80,40); sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-60,right:60,top:60,bottom:-60,near:10,far:220});
+sun.shadow.bias=-0.0005;
+scene.add(sun);
+
+const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:0.85,metalness:0},o));
+const mat={
+  ext:M(0xF4F2ED), int:M(0xF2ECE2), slab:M(0xE4E0D8), plinth:M(0x9A4A2E), floor:M(0xE9DCC3),
+  bath:M(0xB8D3D7), kitchen:M(0xD8C59C), stair:M(0xBDB6AB), balc:M(0xC7B597), frame:M(0x5A3A22),
+  glass:M(0x8FB9CC,{roughness:0.15,metalness:0.2,transparent:true,opacity:0.65}),
+  grass:M(0x6F8F4E), yard:M(0xA6A39B), wall2:M(0xCFC8BC), trunk:M(0x7B6347), leaf:M(0x3F7A3A,{side:THREE.DoubleSide}),
+  tank:M(0xF4F4F4), door:M(0x6B4425), step:M(0x3F7F63)
+};
+mat.slab.side=THREE.DoubleSide; mat.floor.side=THREE.DoubleSide;
+const tc=document.createElement('canvas');tc.width=64;tc.height=64;const tk=tc.getContext('2d');
+tk.fillStyle='#A84A2C';tk.fillRect(0,0,64,64);tk.fillStyle='#7A3320';tk.fillRect(0,50,64,14);
+tk.fillStyle='#8F3E27';for(let i=0;i<4;i++)tk.fillRect(i*16,0,2,50);
+const tt=new THREE.CanvasTexture(tc);tt.wrapS=tt.wrapT=THREE.RepeatWrapping;tt.encoding=THREE.sRGBEncoding;
+mat.tile=new THREE.MeshStandardMaterial({map:tt,roughness:0.9,side:THREE.DoubleSide});
+mat.wood=M(0x6B4425); mat.pillar=M(0xF7F5F0);
+mat.soffit=M(0xA0703F,{side:THREE.DoubleSide}); mat.lamp=new THREE.MeshStandardMaterial({color:0xffe6b0,emissive:0xffc46a,emissiveIntensity:1.3});
+mat.car=M(0xB3232B,{roughness:0.4,metalness:0.3}); mat.black=M(0x1F1F1F); mat.pave=M(0x8C877F);
+const sc=document.createElement('canvas');sc.width=128;sc.height=128;const sk=sc.getContext('2d');
+sk.fillStyle='#55514C';sk.fillRect(0,0,128,128);
+for(let r=0;r<8;r++){let x=-(r%2)*18;while(x<128){const w=18+Math.random()*28;sk.fillStyle='hsl(30,'+(4+Math.random()*6)+'%,'+(36+Math.random()*18)+'%)';sk.fillRect(x+1,r*16+1,w-2,14);x+=w;}}
+const stx=new THREE.CanvasTexture(sc);stx.wrapS=stx.wrapT=THREE.RepeatWrapping;stx.repeat.set(1,3);stx.encoding=THREE.sRGBEncoding;
+mat.stone=new THREE.MeshStandardMaterial({map:stx,roughness:0.95});
+
+const OX=15.25, OZ=22.875;
+const X=x=>x-OX, Z=y=>y-OZ;
+function box(w,h,d,m,x,y,z,g){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;g.add(o);return o;}
+function wall(x1,y1,x2,y2,base,h,t,m,g){
+  if(y1===y2){const L=Math.abs(x2-x1);box(L+t,h,t,m,X((x1+x2)/2),base+h/2,Z(y1),g);}
+  else{const L=Math.abs(y2-y1);box(t,h,L+t,m,X(x1),base+h/2,Z((y1+y2)/2),g);}
+}
+function win(x1,y1,x2,y2,base,sill,h,g,noShade){
+  const t=0.9, horiz=y1===y2, L=horiz?Math.abs(x2-x1):Math.abs(y2-y1);
+  const cx=X((x1+x2)/2), cz=Z((y1+y2)/2), cy=base+sill+h/2;
+  const dims=(a,b)=>horiz?[a,h,b]:[b,h,a];
+  let d=dims(L,t+0.1); box(d[0],d[1],d[2],mat.frame,cx,cy,cz,g);
+  d=dims(L-0.5,t+0.16); const gl=box(d[0],h-0.5,d[2],mat.glass,cx,cy,cz,g); gl.castShadow=false;
+  d=dims(0.18,t+0.22); box(d[0],h-0.5,d[2],mat.frame,cx,cy,cz,g);
+  // sunshade (chajja), both faces
+  const yS=base+sill+h+0.5;
+  if(noShade){}else if(horiz){const o=Math.sign(cz)||1;box(L+1,0.2,2.4,mat.tile,cx,yS,cz+o*(t/2+1.1),g).rotation.x=o*0.45;}
+  else{const o=Math.sign(cx)||1;box(2.4,0.2,L+1,mat.tile,cx+o*(t/2+1.1),yS,cz,g).rotation.z=-o*0.45;}
+}
+function door(x1,y1,x2,y2,base,g){
+  const horiz=y1===y2, L=horiz?Math.abs(x2-x1):Math.abs(y2-y1);
+  const d=horiz?[L,7,0.25]:[0.25,7,L]; box(d[0],d[1],d[2],mat.door,X((x1+x2)/2),base+3.5,Z((y1+y2)/2),g);
+}
+function slab(pts,top,th,m,g){
+  const s=new THREE.Shape();
+  pts.forEach(([x,y],i)=>i?s.lineTo(X(x),Z(y)):s.moveTo(X(x),Z(y)));
+  const o=new THREE.Mesh(new THREE.ExtrudeGeometry(s,{depth:th,bevelEnabled:false}),m);
+  m.side=THREE.DoubleSide; o.rotation.x=Math.PI/2; o.position.y=top; o.castShadow=o.receiveShadow=true; g.add(o); return o;
+}
+const rect=(x1,y1,x2,y2)=>[[x1,y1],[x2,y1],[x2,y2],[x1,y2]];
+function label(name,size,x,y,h,g){
+  const c=document.createElement('canvas'); c.width=512; c.height=150;
+  const k=c.getContext('2d');
+  k.fillStyle='rgba(255,255,255,0.92)'; k.beginPath();
+  if(k.roundRect)k.roundRect(6,6,500,138,36);else k.rect(6,6,500,138); k.fill();
+  k.fillStyle='#1E2B24'; k.textAlign='center';
+  k.font='600 52px Hind, system-ui, sans-serif'; k.fillText(name,256,70);
+  k.fillStyle='#5C6B62'; k.font='40px Hind, system-ui, sans-serif'; k.fillText(size,256,120);
+  const tex=new THREE.CanvasTexture(c); tex.encoding=THREE.sRGBEncoding;
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,depthTest:false,transparent:true}));
+  s.scale.set(7.2,2.1,1); s.position.set(X(x),h,Z(y)); s.renderOrder=10; g.add(s);
+}
+function stairs(base,g){
+  for(let i=0;i<7;i++){const h=0.75*(i+1);box(3.6,h,1,mat.stair,X(2.9),base+h/2,Z(10-i),g);}
+  box(9.6,6,2.8,mat.stair,X(5.8),base+3,Z(1.9),g);
+  for(let i=0;i<6;i++){const h=6+0.75*(i+1);box(3.6,h,1,mat.stair,X(8.7),base+h/2,Z(4+i),g);}
+  box(1,10,6.5,mat.int,X(5.8),base+5,Z(7),g);
+}
+
+function triGeo(T){const pos=[],uv=[];T.forEach(p=>{pos.push(...p);uv.push((p[0]+p[2])/4,p[1]*1.3);});
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+  g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.computeVertexNormals();return g;}
+function hip(x1,y1,x2,y2,e,p,g){
+  const a=X(x1),b=X(x2),c=Z(y1),d=Z(y2),w=b-a,dp=d-c;let T;
+  const A=[a,e,c],B=[b,e,c],C=[b,e,d],D=[a,e,d];
+  if(w>=dp){const h=e+p*dp/2,zm=(c+d)/2,R1=[a+dp/2,h,zm],R2=[b-dp/2,h,zm];
+    T=[A,R1,R2, A,R2,B, D,C,R2, D,R2,R1, A,D,R1, B,R2,C];}
+  else{const h=e+p*w/2,xm=(a+b)/2,R1=[xm,h,c+w/2],R2=[xm,h,d-w/2];
+    T=[A,R1,B, A,D,R2, A,R2,R1, B,R1,R2, B,R2,C, D,C,R2];}
+  const m=new THREE.Mesh(triGeo(T),mat.tile);m.castShadow=m.receiveShadow=true;g.add(m);
+  g.add(new THREE.Mesh(triGeo(T.map(q=>[q[0],q[1]-0.2,q[2]])),mat.soffit));
+  box(w,0.7,0.3,mat.wood,(a+b)/2,e-0.2,c,g);box(w,0.7,0.3,mat.wood,(a+b)/2,e-0.2,d,g);
+  box(0.3,0.7,dp,mat.wood,a,e-0.2,(c+d)/2,g);box(0.3,0.7,dp,mat.wood,b,e-0.2,(c+d)/2,g);
+}
+function gable(x1,y1,x2,y2,e,p,g){
+  const a=X(x1),b=X(x2),c=Z(y1),d=Z(y2),xm=(a+b)/2,hw=(b-a)/2,h=e+p*hw;
+  const T=[[a,e,c],[a,e,d],[xm,h,d],[a,e,c],[xm,h,d],[xm,h,c],[b,e,c],[xm,h,c],[xm,h,d],[b,e,c],[xm,h,d],[b,e,d]];
+  const m=new THREE.Mesh(triGeo(T),mat.tile);m.castShadow=m.receiveShadow=true;g.add(m);
+  const th=(hw-1.2)*p, s=new THREE.Shape();
+  s.moveTo(-hw+1.2,0);s.lineTo(hw-1.2,0);s.lineTo(0,th);s.lineTo(-hw+1.2,0);
+  const f=new THREE.Mesh(new THREE.ShapeGeometry(s),mat.wood);f.position.set(xm,e+0.05,d-0.7);g.add(f);
+  g.add(new THREE.Mesh(triGeo(T.map(q=>[q[0],q[1]-0.2,q[2]])),mat.soffit));
+  for(let i=1;i<7;i++){const half=(hw-1.2)*(1-i/7);box(half*2,0.16,0.12,mat.pillar,xm,e+0.05+th*i/7,d-0.62,g);}
+  for(let j=-6;j<=6;j++){const xx=j*(hw-1.2)/7,hh=th*(1-Math.abs(xx)/(hw-1.2));if(hh>0.3)box(0.14,hh,0.12,mat.pillar,xm+xx,e+0.05+hh/2,d-0.6,g);}
+  const L=Math.hypot(hw,h-e),ang=Math.atan2(h-e,hw);
+  box(L+0.6,0.9,0.35,mat.wood,(a+xm)/2,(e+h)/2,d,g).rotation.z=ang;
+  box(L+0.6,0.9,0.35,mat.wood,(b+xm)/2,(e+h)/2,d,g).rotation.z=-ang;
+  box(b-a,0.7,0.3,mat.wood,xm,e-0.2,d,g);
+}
+const site=new THREE.Group(), gGF=new THREE.Group(), gFF=new THREE.Group(), gRoof=new THREE.Group();
+const lGF=new THREE.Group(), lFF=new THREE.Group();
+[site,gGF,gFF,gRoof,lGF,lFF].forEach(g=>scene.add(g));
+
+/* site */
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(400,400),mat.grass);
+ground.rotation.x=-Math.PI/2; ground.receiveShadow=true; site.add(ground);
+slab(rect(-16,44,40,64),0.05,0.05,mat.pave,site);slab(rect(-13,12,0,44),0.07,0.07,mat.pave,site);
+const cw=[[-18,-8,40,-8],[40,-8,40,64],[-18,-8,-18,64],[-18,64,14,64],[24,64,40,64]];
+cw.forEach(w=>wall(...w,0,3.2,0.75,mat.wall2,site));
+box(1.5,5,1.5,mat.wall2,X(14),2.5,Z(64),site); box(1.5,5,1.5,mat.wall2,X(24),2.5,Z(64),site);
+function palm(x,y,h,lean){
+  const p=new THREE.Group();
+  const tr=new THREE.Mesh(new THREE.CylinderGeometry(0.45,0.7,h,8),mat.trunk); tr.position.y=h/2; tr.castShadow=true; p.add(tr);
+  for(let i=0;i<8;i++){
+    const lf=new THREE.Mesh(new THREE.PlaneGeometry(1.6,11),mat.leaf);
+    lf.position.y=h; lf.rotation.order='YXZ'; lf.rotation.y=i*Math.PI/4; lf.rotation.x=-1.05;
+    lf.geometry.translate(0,5.5,0); lf.castShadow=true; p.add(lf);
+  }
+  p.position.set(X(x),0,Z(y)); p.rotation.z=lean; site.add(p);
+}
+palm(-26,-6,38,0.08); palm(-25,22,32,-0.06); palm(48,2,40,-0.05); palm(50,30,34,0.07); palm(-25,56,30,0.05); palm(47,58,36,-0.08);
+[[-17,-3],[-1,11],[25,37]].forEach(([a,b])=>box(b-a,2.2,0.2,mat.stone,X((a+b)/2),1.5,Z(64)+0.48,site));
+[16.5,21.5].forEach(x=>{box(4.9,4.6,0.3,mat.black,X(x),2.6,Z(64),site);box(1.2,4.6,0.36,mat.wood,X(x),2.6,Z(64),site);});
+[14,24].forEach(x=>{const l=new THREE.Mesh(new THREE.SphereGeometry(0.55,16,12),mat.lamp);l.position.set(X(x),5.6,Z(64));site.add(l);});
+// existing outside staircase (right side) up to a landing at first floor level
+for(let i=0;i<16;i++){const h=0.75*(i+1);box(3,h,1.25,mat.stair,X(32.25),h/2,Z(36.5-1.25*i-0.625),site);}
+box(3,0.5,5.5,mat.stair,X(32.25),11.75,Z(13.75),site);box(0.8,11.5,0.8,mat.stair,X(33.4),5.75,Z(11.4),site);
+for(let i=0;i<=8;i++){const y=36.5-2.5*i,h=0.75*Math.max(0,(36.5-y)/1.25)+3;box(0.15,3,0.15,mat.wood,X(33.65),h-1.5,Z(y),site);}
+{const car=new THREE.Group();box(6,2.6,13.5,mat.car,0,1.9,0,car);box(5.4,1.9,7,mat.car,0,4.1,0.5,car);
+ box(5.5,1.4,6.6,mat.glass,0,4.1,0.5,car);[[-2.9,-4.2],[2.9,-4.2],[-2.9,4.2],[2.9,4.2]].forEach(([a,b])=>{const w=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.1,0.7,16),mat.black);w.rotation.z=Math.PI/2;w.position.set(a,1.1,b);car.add(w);});
+ car.position.set(X(-6.5),0,Z(32));site.add(car);}
+
+/* ground floor */
+const FOOT=[[0,0],[23.5,0],[23.5,11.25],[30.5,11.25],[30.5,45.75],[0,45.75]];
+const B=1.5, H=10, T=0.75, t=0.5;
+slab(FOOT,B,B,mat.plinth,gGF);
+for(let i=0;i<3;i++) box(8,B-0.5*i,1.2,mat.step,X(5.75),(B-0.5*i)/2,Z(46.35+1.2*i),gGF);
+[[rect(0,11.25,12,39.25),mat.floor],[rect(12,11.25,30.5,20),mat.kitchen],[rect(12,20,30.5,31.5),mat.floor],
+ [rect(22.75,20,30.5,25.5),mat.bath],[rect(12,31.5,30.5,45.75),mat.floor],[rect(11.5,0,23.5,11.25),mat.bath],
+ [rect(0,39.25,12,45.75),mat.balc],[rect(0,0,11.5,11.25),mat.floor]].forEach(([p,m])=>slab(p,B+0.05,0.04,m,gGF));
+// exterior
+const g1=gGF, e=mat.ext, i1=mat.int;
+wall(0,0,0,39.25,B,H,T,e,g1); win(0,14,0,18,B,3,4,g1); win(0,26,0,31,B,3,4.5,g1);
+wall(0,0,23.5,0,B,H,T,e,g1); win(3,0,7,0,B,4,3.5,g1); win(16,0,19,0,B,6,2,g1);
+wall(23.5,0,23.5,11.25,B,H,T,e,g1); wall(23.5,11.25,30.5,11.25,B,H,T,e,g1);
+wall(30.5,11.25,30.5,45.75,B,H,T,e,g1); win(30.5,13,30.5,17.5,B,3.5,3.5,g1); win(30.5,22,30.5,24,B,6,2,g1);
+win(30.5,26.5,30.5,30,B,3,4,g1); win(30.5,37,30.5,41.5,B,3,4,g1);
+wall(12,45.75,30.5,45.75,B,H,T,e,g1); win(18,45.75,24.5,45.75,B,3,4,g1,1);
+wall(0,39.25,7.5,39.25,B,H,t,e,g1); wall(10.5,39.25,12,39.25,B,H,t,e,g1); door(7.5,39.25,10.5,39.25,B,g1);
+win(2,39.25,5.5,39.25,B,3,4,g1,1);
+wall(7.5,39.25,10.5,39.25,B+7.2,H-7.2,t,e,g1);
+wall(12,36,12,45.75,B,H,t,e,g1); win(12,40.5,12,44,B,3,4,g1,1);
+{const c=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.6,H-0.5,20),mat.pillar);c.position.set(X(0.6),B+(H-0.5)/2,Z(45.15));c.castShadow=true;g1.add(c);
+ box(1.3,0.4,1.3,mat.wood,X(0.6),B+0.2,Z(45.15),g1);}
+// interior
+wall(11.5,0,11.5,8.5,B,H,t,i1,g1); wall(11.5,11.25,23.5,11.25,B,H,t,i1,g1);
+wall(12,13.5,12,20,B,H,t,i1,g1); wall(12,20,30.5,20,B,H,t,i1,g1);
+wall(12,20,12,27.5,B,H,t,i1,g1); wall(22.75,20,22.75,25.5,B,H,t,i1,g1);
+wall(22.75,25.5,25.75,25.5,B,H,t,i1,g1); wall(28.25,25.5,30.5,25.5,B,H,t,i1,g1);
+wall(12,31.5,30.5,31.5,B,H,t,i1,g1); wall(12,30.5,12,33,B,H,t,i1,g1);
+[[12,27.5,12,30.5],[12,33,12,36]].forEach(d=>wall(...d,B+7.2,H-7.2,t,i1,g1));
+wall(0,5.5,4,5.5,B,H,t,i1,g1); wall(7,5.5,11.5,5.5,B,H,t,i1,g1); wall(4,5.5,7,5.5,B+7.2,H-7.2,t,i1,g1);
+// ground floor furniture
+const fm={teak:M(0x9A6B3F),wood:M(0x6E4527),fab:M(0xC9A24A),fab2:M(0x7E9C86),bed:M(0xF5F3EE),sheet:M(0x8FA7B8),gran:M(0x2D2B29),cab:M(0xEDE3CF),white:M(0xFAFAFA),rug:M(0xC8B48A),black:M(0x222222),brass:M(0xC9A13B,{metalness:0.6,roughness:0.35}),leaf:M(0x3F7A3A)};
+const FL=B+0.06;
+const fb=(x1,y1,x2,y2,z0,h,m)=>box(Math.abs(x2-x1),h,Math.abs(y2-y1),m,X((x1+x2)/2),FL+z0+h/2,Z((y1+y2)/2),gGF);
+function chair(cx,cy,dir){fb(cx-0.75,cy-0.75,cx+0.75,cy+0.75,1.4,0.2,fm.wood);
+  [[-0.65,-0.65],[0.5,-0.65],[-0.65,0.5],[0.5,0.5]].forEach(([a,b])=>fb(cx+a,cy+b,cx+a+0.15,cy+b+0.15,0,1.4,fm.wood));
+  const bx=cx-dir*0.75; fb(bx-0.1,cy-0.75,bx+0.1,cy+0.75,1.6,1.8,fm.wood);}
+function legs(x1,y1,x2,y2,h,m){[[x1,y1],[x2-0.25,y1],[x1,y2-0.25],[x2-0.25,y2-0.25]].forEach(([a,b])=>fb(a,b,a+0.25,b+0.25,0,h,m));}
+// sitout
+fb(1.5,41,3.5,43,0,1.4,fm.teak);fb(1.5,40.7,3.5,41,1.4,1.9,fm.teak);
+fb(5.5,41,7.5,43,0,1.4,fm.teak);fb(5.5,40.7,7.5,41,1.4,1.9,fm.teak);
+fb(3.9,41.5,5.1,42.7,0,1.8,fm.teak);
+fb(10.95,40.1,11.25,40.4,0,3,fm.brass);fb(10.6,39.75,11.6,40.75,3,0.15,fm.brass);fb(10.7,39.85,11.5,40.65,0,0.2,fm.brass);
+[[0.8,44.8],[10.6,44.8]].forEach(([x,y])=>{fb(x,y,x+0.9,y+0.9,0,1.2,fm.wood);fb(x-0.2,y-0.2,x+1.1,y+1.1,1.2,1.6,fm.leaf);});
+// living
+fb(0.8,20.8,3.6,27,0,1.4,fm.fab);fb(0.5,20.8,1.2,27,0,2.9,fm.fab);fb(0.8,20.5,3.6,20.9,0,2.1,fm.fab);fb(0.8,26.9,3.6,27.3,0,2.1,fm.fab);
+fb(3.9,21,9.8,27.2,0,0.03,fm.rug);fb(5,22.6,7.5,25.6,0,1.3,fm.teak);
+fb(10.6,21,11.6,26.6,0,1.8,fm.teak);fb(11.62,20.6,11.72,27,0,8,fm.teak);fb(11.45,22.2,11.6,25.6,3.4,2.1,fm.black);
+chair(6.5,32,1);fb(0.6,35.5,1.6,36.5,0,1.2,fm.wood);fb(0.4,35.3,1.8,36.7,1.2,1.8,fm.leaf);
+// dining
+fb(3.8,13,7.2,18.5,2.4,0.2,fm.teak);legs(4,13.2,7,18.3,2.4,fm.teak);
+[13.9,15.75,17.6].forEach(y=>{chair(2.9,y,1);chair(8.1,y,-1);});
+// kitchen
+fb(14,11.6,30.1,13.6,0,2.8,fm.cab);fb(14,11.6,30.1,13.7,2.8,0.12,fm.gran);
+fb(28.1,13.6,30.1,19.6,0,2.8,fm.cab);fb(28,13.6,30.1,19.6,2.8,0.12,fm.gran);
+fb(14,11.6,19.8,12.9,5.6,2.2,fm.cab);fb(22.7,11.6,30.1,12.9,5.6,2.2,fm.cab);
+fb(20.2,11.6,22.3,12.9,5.8,1.6,fm.black);fb(20,12,22.5,13.2,2.92,0.08,fm.black);
+fb(25,11.9,27,13.3,2.9,0.05,mat.glass);fb(12.6,17.4,15,19.6,0,6,fm.white);
+// bedroom 1
+fb(19,32,24.5,38.8,0,1.3,fm.teak);fb(19.2,32.6,24.3,38.6,1.3,0.7,fm.bed);fb(19.15,35,24.35,38.65,1.3,0.75,fm.sheet);
+fb(19.6,32.7,21.6,33.8,2,0.4,fm.white);fb(21.9,32.7,23.9,33.8,2,0.4,fm.white);fb(18.8,31.8,24.7,32.15,0,4.2,fm.teak);
+fb(17.3,31.9,18.6,33.3,0,2,fm.teak);fb(24.9,31.9,26.2,33.3,0,2,fm.teak);
+fb(28.2,32,30.2,36.6,0,7,fm.wood);fb(18.5,39.3,25,43,0,0.03,fm.rug);
+fb(13,43.4,16.5,45.4,2.4,0.15,fm.teak);legs(13,43.4,16.5,45.4,2.4,fm.teak);chair(14.75,42.4,-1);
+// bedroom 2
+fb(15,20.4,19.6,26.8,0,1.3,fm.teak);fb(15.2,20.6,19.4,26.6,1.3,0.7,fm.bed);fb(15.15,23,19.45,26.65,1.3,0.75,fm.fab2);
+fb(15.6,20.7,19,21.8,2,0.4,fm.white);fb(14.8,20.3,19.8,20.65,0,3.8,fm.teak);
+fb(13,20.4,14.4,21.8,0,2,fm.teak);fb(22.5,29.3,28,31.2,0,7,fm.wood);
+// bathrooms
+fb(28.8,20.5,30.1,22.6,0,1.4,fm.white);fb(23.2,21,24.4,22.6,2.6,0.5,fm.white);fb(23.15,20.9,23.25,22.7,3.6,2.2,mat.glass);
+fb(12.2,1,13.4,2.6,2.6,0.5,fm.white);fb(12.2,5,14.4,7.2,0,2.8,fm.white);
+fb(17.5,0.4,17.6,5.5,0,6.5,mat.glass);fb(21.5,8.3,22.9,10.6,0,1.4,fm.white);
+// pooja + store
+fb(3,5.8,8.5,6,0,7,fm.teak);fb(3,6,8.5,7.2,2.6,0.3,fm.teak);fb(3,6,8.5,7.2,5,0.3,fm.teak);fb(5.6,8.4,6,8.8,0,3,fm.brass);fb(5.3,8.1,6.3,9.1,3,0.15,fm.brass);
+fb(0.6,0.6,10.8,2,0,7,fm.wood);
+[14,28].forEach(x=>fb(x,45.8,x+0.4,46.1,6.5,0.9,mat.lamp));
+// GF labels
+const LG=B+5;
+label('Sitout',`11'6" × 6'6"`,6,42.5,LG,lGF); label('Living hall',`10'3" × 16'0"`,6,31,LG,lGF);
+label('Dining',`10'3" × 8'6"`,6,17,LG,lGF); label('Kitchen',`17'0" × 8'6"`,21,15.5,LG,lGF);
+label('Bedroom 2',`9'6" × 10'0"`,17,27,LG,lGF); label('Bath',`6'3" × 5'0"`,26.6,22.7,LG+1.5,lGF);
+label('Bedroom 1',`17'0" × 11'6"`,21,38.5,LG,lGF); label('Bathroom',`9'6" × 10'0"`,17.5,5.5,LG,lGF);
+label('Pooja + store',`11'6" × 11'3"`,5.8,8.5,LG,lGF);
+
+/* first floor (new) */
+const FS=0.5, FB=B+H+FS; // 12
+slab([[0,0],[23.5,0],[23.5,11.25],[30.5,11.25],[30.5,40],[0,40]],FB,FS,mat.slab,gFF);
+const g2=gFF;
+[[rect(0,19,15,31),mat.floor],[rect(15,19,30.5,31),mat.floor],[rect(0,8,8,19),mat.bath],[rect(8,8,23.5,19),mat.floor],[rect(23.5,12,30.5,19),mat.floor],
+ [rect(11.5,0,23.5,8),mat.bath],[rect(0,31,27.5,40),mat.balc],[rect(27.5,31,30.5,35),mat.balc]].forEach(([p,m])=>slab(p,FB+0.05,0.04,m,g2));
+const lint=(x1,y1,x2,y2,m,th)=>wall(x1,y1,x2,y2,FB+7.2,H-7.2,th,m,g2);
+wall(0,8,8.5,8,FB,H,T,e,g2); door(8.5,8,11,8,FB,g2); lint(8.5,8,11,8,e,T); wall(11,8,11.5,8,FB,H,T,e,g2);
+wall(11.5,0,11.5,8,FB,H,T,e,g2); wall(11.5,0,23.5,0,FB,H,T,e,g2); win(16,0,19,0,FB,6,2,g2);
+wall(23.5,0,23.5,12,FB,H,T,e,g2); wall(23.5,12,30.5,12,FB,H,T,e,g2);
+wall(0,8,0,31,FB,H,T,e,g2); win(0,12,0,14,FB,6,2,g2); win(0,23,0,27,FB,3,4,g2);
+wall(30.5,12,30.5,13,FB,H,T,e,g2); door(30.5,13,30.5,16,FB,g2); lint(30.5,13,30.5,16,e,T); wall(30.5,16,30.5,31,FB,H,T,e,g2); win(30.5,23,30.5,27,FB,3,4,g2);
+wall(0,31,21,31,FB,H,t,e,g2); win(4,31,9,31,FB,0.4,6.6,g2); door(21,31,24,31,FB,g2); lint(21,31,24,31,e,t); wall(24,31,30.5,31,FB,H,t,e,g2);
+wall(8,8,8,19,FB,H,t,i1,g2);
+wall(11.5,8,15,8,FB,H,t,i1,g2); wall(17.5,8,23.5,8,FB,H,t,i1,g2); lint(15,8,17.5,8,i1,t);
+wall(0,19,4,19,FB,H,t,i1,g2); wall(6.5,19,9,19,FB,H,t,i1,g2); wall(12,19,26,19,FB,H,t,i1,g2); wall(29,19,30.5,19,FB,H,t,i1,g2);
+lint(4,19,6.5,19,i1,t); lint(9,19,12,19,i1,t); lint(26,19,29,19,i1,t); wall(15,19,15,31,FB,H,t,i1,g2);
+function rail(x1,y1,x2,y2,base,g){wall(x1,y1,x2,y2,base,1,0.6,e,g);wall(x1,y1,x2,y2,base+3.2,0.25,0.45,mat.wood,g);
+  const L=Math.abs(x2-x1)+Math.abs(y2-y1),n=Math.floor(L/0.6);
+  for(let i=1;i<n;i++){const f=i/n;box(0.15,2.2,0.15,mat.wood,X(x1+(x2-x1)*f),base+2.1,Z(y1+(y2-y1)*f),g);}}
+rail(1.6,40,24.5,40,FB,g2); rail(0,31,0,38.4,FB,g2);
+box(3,H,5.5,mat.stone,X(29),FB+H/2,Z(37.75),g2);
+box(1.6,H,1.6,mat.stone,X(0.8),FB+H/2,Z(39.2),g2);
+for(let i=0;i<6;i++) box(0.35,H,0.5,mat.wood,X(24.8+i*0.5),FB+H/2,Z(39.6),g2);
+[[6.5,31.3],[18,31.3]].forEach(([x,y])=>box(0.4,0.9,0.3,mat.lamp,X(x),FB+7.6,Z(y),g2));
+// open terrace above pooja + store
+[[0,0,11.5,0],[0,0,0,8]].forEach(p=>wall(...p,FB,2.8,0.5,e,g2));
+// water tank: 1,500 L on a 12 ft RCC stand over the back-left corner walls
+const TS=12, TB=FB+TS;
+[[0.6,0.6],[5.4,0.6],[0.6,5.4],[5.4,5.4]].forEach(([x,y])=>box(0.75,TS,0.75,mat.slab,X(x),FB+TS/2,Z(y),g2));
+slab(rect(-0.3,-0.3,6.3,6.3),TB+0.5,0.5,mat.slab,g2);
+for(let i=1;i<TS;i+=1.1){box(5.2,0.35,0.15,mat.wood,X(3),FB+i,Z(5.75),g2);box(0.15,0.35,5.2,mat.wood,X(5.75),FB+i,Z(3),g2);}
+const tank=new THREE.Mesh(new THREE.CylinderGeometry(2.4,2.4,4.6,24),mat.tank);tank.position.set(X(3),TB+0.5+2.3,Z(3));tank.castShadow=true;g2.add(tank);
+const lid=new THREE.Mesh(new THREE.CylinderGeometry(0.8,0.8,0.3,16),mat.tank);lid.position.set(X(3),TB+5.25,Z(3));g2.add(lid);
+box(0.12,TS+0.5,0.12,mat.black,X(6.5),FB+(TS+0.5)/2,Z(2.2),g2);box(0.12,TS+0.5,0.12,mat.black,X(6.5),FB+(TS+0.5)/2,Z(3.8),g2);
+for(let i=1;i<=TS;i++)box(0.1,0.1,1.6,mat.black,X(6.5),FB+i,Z(3),g2);
+const LF=FB+5;
+label('Bedroom 1',`15'0" × 12'0"`,7.5,25,LF,lFF); label('Bedroom 2',`15'6" × 12'0"`,22.75,25,LF,lFF);
+label('Attached bath',`8'0" × 11'0"`,4,13.5,LF,lFF); label('Bathroom',`12'0" × 8'0"`,17.5,4,LF,lFF); label('Hall',`22'6" × 11'0"`,19.5,13.5,LF,lFF);
+label('Balcony',`27'6" × 9'0"`,13.75,35.5,LF-2,lFF); label('Terrace',`11'6" × 8'0"`,9,5,FB+4,lFF); label('Water tank',`1,500 L on 12' stand`,3,3,TB+7,lFF);
+label('Outside stair','existing',32.25,26,FB+1,lFF);
+
+/* roofs */
+const R=FB+H, RT=R+0.6;
+slab(rect(0,8,23.5,31),RT,0.6,mat.slab,gRoof);slab(rect(23.5,12,30.5,31),RT,0.6,mat.slab,gRoof);slab(rect(11.5,0,23.5,8),RT,0.6,mat.slab,gRoof);
+hip(-2,6,32.5,38.5,RT,0.6,gRoof);
+hip(9.5,-2,25.5,12.5,RT,0.6,gRoof);
+gable(17.5,26,32.5,39,RT,0.6,gRoof);
+for(let x=1.5;x<=30;x+=3.5){const l=new THREE.Mesh(new THREE.CylinderGeometry(0.25,0.25,0.15,12),mat.lamp);l.position.set(X(x),RT+0.25,Z(37.5));gRoof.add(l);}
+// lower tile roof wrapping the ground floor (front + left over car porch)
+const LS=0.35, L0=B+H+0.8;
+const fH=(x,y)=>L0-LS*(y-40), lH=(x,y)=>L0+LS*x;
+function lean(pts,hf,m,dy){const sh=new THREE.Shape();pts.forEach(([x,y],i)=>i?sh.lineTo(x,y):sh.moveTo(x,y));
+  const sg=new THREE.ShapeGeometry(sh),p=sg.attributes.position,ix=sg.index?Array.from(sg.index.array):[...Array(p.count).keys()];
+  const T=ix.map(i=>{const x=p.getX(i),y=p.getY(i);return [X(x),hf(x,y)+dy,Z(y)];});
+  const o=new THREE.Mesh(triGeo(T),m);o.castShadow=o.receiveShadow=true;gRoof.add(o);}
+const FR=[[6,34],[6,40],[32,40],[32,48.5],[-8.5,48.5]], LT=[[6,12],[6,34],[-8.5,48.5],[-13,48.5],[-13,12]];
+
+
+// car porch pillars + beam
+const PH=lH(-11.6,0)-0.25;
+
+
+/* existing lower sitout roof: thin slab 6" below main roof, sloped edge clad in clay tiles */
+slab(rect(0,40,30.5,45.75),B+H,0.5,mat.slab,gRoof);
+{const a=X(-0.6),b=X(31.1),z1=Z(45.75),z2=Z(48.4),y1=B+H-0.05,y2=B+H-1.6;
+ const T=[[a,y1,z1],[a,y2,z2],[b,y2,z2],[a,y1,z1],[b,y2,z2],[b,y1,z1]];
+ const m=new THREE.Mesh(triGeo(T),mat.tile);m.castShadow=m.receiveShadow=true;gRoof.add(m);
+ gRoof.add(new THREE.Mesh(triGeo(T.map(q=>[q[0],q[1]-0.25,q[2]])),mat.soffit));
+ box(b-a,0.5,0.3,mat.wood,(a+b)/2,y2-0.3,z2,gRoof);}
+/* evening lights */
+const glows=[];
+function glow(x,y,h,int=1.3,dist=20){const l=new THREE.PointLight(0xffc27a,int,dist,2);l.position.set(X(x),h,Z(y));l.visible=false;scene.add(l);glows.push(l);}
+function lamp(x,y,h,w,hh,d,g){box(w,hh,d,mat.lamp,X(x),h,Z(y),g);}
+lamp(29,40.6,FB+6.5,0.4,0.9,0.3,gFF); lamp(0.8,40.1,FB+7,0.4,0.9,0.3,gFF);
+[-10,5,31].forEach(x=>lamp(x,64.65,1.6,0.6,0.4,0.2,site));
+box(1.2,0.15,1.2,mat.lamp,X(6),B+H-0.1,Z(42.5),gGF);
+box(0.05,4,0.05,mat.black,X(12),23,Z(35.5),gFF);
+{const p=new THREE.Mesh(new THREE.SphereGeometry(0.45,14,10),mat.lamp);p.position.set(X(12),20.8,Z(35.5));gFF.add(p);}
+[6,16,26].forEach(x=>glow(x,37.5,RT-0.6));
+glow(6.5,32.5,FB+7.6); glow(18,32.5,FB+7.6);
+glow(14,47,B+7); glow(28,47,B+7);
+glow(14,65,5.6,1,16); glow(24,65,5.6,1,16);
+glow(6,42.5,B+H-1,1.2,18); glow(12,35.5,20.8,0.8,12);
+const night=document.getElementById('night'), dayBg=scene.background.clone(), nightBg=new THREE.Color(0x26304a);
+night.addEventListener('click',()=>{
+  const on=night.getAttribute('aria-pressed')!=='true'; night.setAttribute('aria-pressed',on);
+  glows.forEach(l=>l.visible=on); scene.background=on?nightBg:dayBg; scene.fog.color=scene.background;
+  hemi.intensity=on?0.22:0.75; sun.intensity=on?0.12:0.9; sun.color.set(on?0x8fa6d6:0xfff1dc);
+  mat.lamp.emissiveIntensity=on?2.2:1.3;
+});
+
+/* views */
+const views={
+  whole:{pos:[46,34,74],tgt:[-2,9,6],show:[gGF,gFF,gRoof],labels:[]},
+  gf:{pos:[2,64,40],tgt:[0,1,4],show:[gGF],labels:[lGF]},
+  ff:{pos:[2,74,44],tgt:[0,11,4],show:[gGF,gFF],labels:[lFF]},
+  top:{pos:[0,125,8],tgt:[0,0,3],show:[gGF,gFF,gRoof],labels:[]}
+};
+lGF.visible=lFF.visible=false;
+let anim=null;
+function setView(k){
+  const v=views[k];
+  [gGF,gFF,gRoof].forEach(g=>g.visible=v.show.includes(g));
+  [lGF,lFF].forEach(g=>g.visible=v.labels.includes(g));
+  const p0=camera.position.clone(), t0=controls.target.clone();
+  const p1=new THREE.Vector3(...v.pos), t1=new THREE.Vector3(...v.tgt);
+  if(reduce){camera.position.copy(p1);controls.target.copy(t1);return;}
+  anim={p0,t0,p1,t1,s:performance.now()};
+}
+camera.position.set(...views.whole.pos); controls.target.set(...views.whole.tgt);
+document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[data-view]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  setView(b.dataset.view);
+}));
+document.querySelectorAll('[data-col]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[data-col]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  mat.ext.color.set(b.dataset.col);
+}));
+const spin=document.getElementById('spin');
+spin.addEventListener('click',()=>{controls.autoRotate=!controls.autoRotate;spin.setAttribute('aria-pressed',controls.autoRotate);});
+
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
+new ResizeObserver(resize).observe(stage); resize();
+function loop(now){
+  if(anim){const k=Math.min(1,(now-anim.s)/900), s=k*k*(3-2*k);
+    camera.position.lerpVectors(anim.p0,anim.p1,s); controls.target.lerpVectors(anim.t0,anim.t1,s);
+    if(k>=1)anim=null;}
+  controls.update(); renderer.render(scene,camera); requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+hint.textContent='Drag to turn, scroll or pinch to zoom';
+})();
+</script>
