@@ -93,7 +93,7 @@ tr.sum td{font-weight:600}
 <div class="wrap">
 <header>
   <h1>Meljith house renovation<span>Your plan, built as a two-storey Kerala home — Byndoor</span></h1>
-  <p class="lede">This is the design I recommend you build from your plan. The ground floor stays as drawn; a lighter new first floor goes on top with two bedrooms, two bathrooms, a hall and a deep front balcony, under a grey-tile Kerala gable roof matched to the photo you sent (charcoal pillars, white walls, wood windows). Drag to turn the model, pinch or scroll to zoom, switch the wall colour, roof design and balcony railing, and use <b>Top view</b> to see the roof.</p>
+  <p class="lede">This is the design I recommend you build from your plan. The ground floor stays as drawn; a lighter new first floor goes on top with two bedrooms, two bathrooms, a hall and a deep front balcony, under a red clay-tile Kerala gable roof in the shape of the photo you sent (charcoal pillars, white walls, wood windows). Drag to turn the model, pinch or scroll to zoom, switch the wall colour, roof design and balcony railing, and use <b>Top view</b> to see the roof.</p>
 </header>
 
 <section class="viewer" aria-label="3D model of the house">
@@ -113,7 +113,7 @@ tr.sum td{font-weight:600}
       <button class="sw" data-col="#E9C98E" style="background:#E9C98E" aria-label="Sand yellow" aria-pressed="false"></button>
     </div>
     <div class="seg" role="group" aria-label="Roof design"><span class="lab">Roof</span>
-      <button data-roof="photo" aria-pressed="true">Grey gable · photo</button>
+      <button data-roof="photo" aria-pressed="true">Gable · photo</button>
       <button data-roof="hip" aria-pressed="false">Clay hip</button>
       <button data-roof="gable" aria-pressed="false">Clay gable</button>
       <button data-roof="flat" aria-pressed="false">Flat RCC</button>
@@ -133,7 +133,7 @@ tr.sum td{font-weight:600}
   <div><b>770 sq ft</b><small>New first floor rooms</small></div>
   <div><b>260 sq ft</b><small>First floor balcony</small></div>
   <div><b>2 bed + 2 bath</b><small>Upstairs, with hall</small></div>
-  <div><b>4 roof designs</b><small>Grey gable (photo), clay hip, clay gable, flat RCC</small></div>
+  <div><b>4 roof designs</b><small>Photo gable, clay hip, clay gable or flat RCC</small></div>
 </div>
 
 <section class="rec">
@@ -143,7 +143,7 @@ tr.sum td{font-weight:600}
 
 <section style="margin:6px 0 34px">
   <h2 style="margin:0 0 4px">Front design options</h2>
-  <p class="lede" style="margin-bottom:16px">Twelve fronts for the same house and the same rooms. The 3D model now shows option 9, the photo match — grey gable roof, charcoal pillars and white walls — on top of option 2's Kerala-contemporary details. Tell me to switch it to any other front and I will build that one into the model.</p>
+  <p class="lede" style="margin-bottom:16px">Twelve fronts for the same house and the same rooms. The 3D model now shows option 9's roof shape in red clay tiles, with charcoal pillars and white walls, on top of option 2's Kerala-contemporary details. Tell me to switch it to any other front and I will build that one into the model.</p>
   <div class="fronts">
 
     <div class="front">
@@ -541,7 +541,7 @@ tr.sum td{font-weight:600}
     <li><b>Roof choice:</b> the model shows three roofs. The clay hip (shown) and clay gable cost about the same; a flat RCC roof with a parapet is roughly ₹4–5 lakh cheaper and more modern, but needs very good waterproofing for the coastal rain.</li>
     <li><b>Balcony and front:</b> switch the balcony railing between wood, glass and steel grill in the viewer, and see the four front designs in the section above. Tell me which front you want and I will build it into the model and cost it.</li>
     <li><b>First floor kitchen:</b> the small upstairs kitchen needs a water line and a drain running down to the ground floor, plus a gas point or an induction hob and a window or exhaust on the outside wall. Keeping it over the ground floor kitchen or bathroom wall keeps the pipes short.</li>
-    <li><b>Grey roof (photo look):</b> use grey coloured ceramic or Mangalore tiles — about ₹25,000 more than red clay for this roof area. The charcoal pillars and white walls are only paint, and the wood-look window frames can be teak-polished WPC to save cost near the sea air.</li>
+    <li><b>Photo look in clay:</b> the gable shape from the photo is built in ordinary red clay Mangalore tiles — no extra tile cost. The charcoal pillars and white walls are only paint, and the wood-look window frames can be teak-polished WPC to last near the sea air.</li>
     <li><b>Permission:</b> get the plan approved by Byndoor Town Panchayat before starting.</li>
     <li><b>Coastal rain:</b> slope the balcony floor towards a drain, waterproof the open back terrace, and keep the wide roof overhangs shown in the model.</li>
   </ul>
@@ -595,12 +595,7 @@ const tc=document.createElement('canvas');tc.width=64;tc.height=64;const tk=tc.g
 tk.fillStyle='#A84A2C';tk.fillRect(0,0,64,64);tk.fillStyle='#7A3320';tk.fillRect(0,50,64,14);
 tk.fillStyle='#8F3E27';for(let i=0;i<4;i++)tk.fillRect(i*16,0,2,50);
 const tt=new THREE.CanvasTexture(tc);tt.wrapS=tt.wrapT=THREE.RepeatWrapping;tt.encoding=THREE.sRGBEncoding;
-// grey ceramic tiles, like the photo
-const gc=document.createElement('canvas');gc.width=64;gc.height=64;const gk=gc.getContext('2d');
-gk.fillStyle='#565C64';gk.fillRect(0,0,64,64);gk.fillStyle='#363B42';gk.fillRect(0,50,64,14);
-gk.fillStyle='#464C54';for(let i=0;i<4;i++)gk.fillRect(i*16,0,2,50);
-const gtt=new THREE.CanvasTexture(gc);gtt.wrapS=gtt.wrapT=THREE.RepeatWrapping;gtt.encoding=THREE.sRGBEncoding;
-mat.tile=new THREE.MeshStandardMaterial({map:gtt,roughness:0.9,side:THREE.DoubleSide}); // grey by default (photo match)
+mat.tile=new THREE.MeshStandardMaterial({map:tt,roughness:0.9,side:THREE.DoubleSide}); // red clay tiles only
 mat.wood=M(0x6B4425); mat.pillar=M(0x3C4046); // charcoal pillars, like the photo
 mat.soffit=M(0xA0703F,{side:THREE.DoubleSide}); mat.lamp=new THREE.MeshStandardMaterial({color:0xffe6b0,emissive:0xffc46a,emissiveIntensity:1.3});
 mat.car=M(0xB3232B,{roughness:0.4,metalness:0.3}); mat.black=M(0x1F1F1F); mat.pave=M(0x8C877F);
@@ -971,8 +966,6 @@ const roofGroups={photo:roofPhoto,hip:roofHip,gable:roofGable,flat:roofFlat};
 document.querySelectorAll('[data-roof]').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('[data-roof]').forEach(x=>x.setAttribute('aria-pressed',x===b));
   for(const k in roofGroups)roofGroups[k].visible=(k===b.dataset.roof);
-  // the photo roof uses grey tiles everywhere; the clay roofs go back to red
-  mat.tile.map=b.dataset.roof==='photo'?gtt:tt; mat.tile.needsUpdate=true;
 }));
 const balGroups={wood:balWood,glass:balGlass,grill:balGrill};
 document.querySelectorAll('[data-bal]').forEach(b=>b.addEventListener('click',()=>{
