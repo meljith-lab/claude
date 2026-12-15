@@ -93,7 +93,7 @@ tr.sum td{font-weight:600}
 <div class="wrap">
 <header>
   <h1>Meljith house renovation<span>Your plan, built as a two-storey Kerala home — Byndoor</span></h1>
-  <p class="lede">This is the design I recommend you build from your plan. The ground floor stays as drawn; a lighter new first floor goes on top with two bedrooms, two bathrooms, a hall and a deep front balcony, under a red clay-tile Kerala gable roof in the shape of the photo you sent (charcoal pillars, white walls, wood windows). Drag to turn the model, pinch or scroll to zoom, switch the wall colour, roof design and balcony railing, and use <b>Top view</b> to see the roof.</p>
+  <p class="lede">This is the design I recommend you build from your plan. The ground floor stays as drawn; a lighter new first floor goes on top with two bedrooms, two bathrooms, a hall and a deep front balcony, under a red clay-tile Kerala gable roof in the shape of the photo you sent (charcoal pillars, white walls, wood windows) — plus a small top-floor tower room at the back with its own little tiled roof. Drag to turn the model, pinch or scroll to zoom, switch the wall colour, roof design and balcony railing, and use <b>Top view</b> to see the roof.</p>
 </header>
 
 <section class="viewer" aria-label="3D model of the house">
@@ -134,6 +134,7 @@ tr.sum td{font-weight:600}
   <div><b>260 sq ft</b><small>First floor balcony</small></div>
   <div><b>2 bed + 2 bath</b><small>Upstairs, with hall</small></div>
   <div><b>4 roof designs</b><small>Photo gable, clay hip, clay gable or flat RCC</small></div>
+  <div><b>Small top room</b><small>11'0" × 10'6" tower room at the back</small></div>
 </div>
 
 <section class="rec">
@@ -542,6 +543,7 @@ tr.sum td{font-weight:600}
     <li><b>Balcony and front:</b> switch the balcony railing between wood, glass and steel grill in the viewer, and see the four front designs in the section above. Tell me which front you want and I will build it into the model and cost it.</li>
     <li><b>First floor kitchen:</b> the small upstairs kitchen needs a water line and a drain running down to the ground floor, plus a gas point or an induction hob and a window or exhaust on the outside wall. Keeping it over the ground floor kitchen or bathroom wall keeps the pipes short.</li>
     <li><b>Photo look in clay:</b> the gable shape from the photo is built in ordinary red clay Mangalore tiles — no extra tile cost. The charcoal pillars and white walls are only paint, and the wood-look window frames can be teak-polished WPC to last near the sea air.</li>
+    <li><b>Small top room:</b> the 11' × 10'6" tower room sits over the first-floor bathroom block, so its walls land on walls below (the front wall needs one small beam in the hall ceiling). Reached by continuing the internal stair one short flight. Adds roughly ₹2.5–3 lakh over the ₹26 lakh estimate — skip it or build it later; the house works either way.</li>
     <li><b>Permission:</b> get the plan approved by Byndoor Town Panchayat before starting.</li>
     <li><b>Coastal rain:</b> slope the balcony floor towards a drain, waterproof the open back terrace, and keep the wide roof overhangs shown in the model.</li>
   </ul>
@@ -878,20 +880,28 @@ slab(rect(0,8,23.5,31),RT,0.6,mat.slab,gRoof);slab(rect(23.5,12,30.5,31),RT,0.6,
 // four roof designs you can switch in the viewer
 const roofPhoto=new THREE.Group(), roofHip=new THREE.Group(), roofGable=new THREE.Group(), roofFlat=new THREE.Group();
 gRoof.add(roofPhoto,roofHip,roofGable,roofFlat);
-// D — photo match (default): grey tiles, hipped sides, one big gable facing the road
-hip(-2,6,32.5,38.5,RT,0.55,roofPhoto);
-hip(9.5,-2,25.5,12.5,RT,0.55,roofPhoto);
+// D — photo match (default): clay tiles, hipped sides, one big gable facing the road
+hip(-2,10,32.5,38.5,RT,0.55,roofPhoto);
 gable(1.5,24,21.5,39.6,RT,0.52,roofPhoto);
 // A — clay hip roof with a small lattice gable over the balcony
-hip(-2,6,32.5,38.5,RT,0.6,roofHip);
-hip(9.5,-2,25.5,12.5,RT,0.6,roofHip);
+hip(-2,10,32.5,38.5,RT,0.6,roofHip);
 gable(17.5,26,32.5,39,RT,0.6,roofHip);
 for(let x=1.5;x<=30;x+=3.5){const l=new THREE.Mesh(new THREE.CylinderGeometry(0.25,0.25,0.15,12),mat.lamp);l.position.set(X(x),RT+0.25,Z(37.5));roofHip.add(l);}
 // B — clay gable (Mangalore-tile pitched roof, gable ends to the sides)
-gable(-2,-2,32.5,38.5,RT,0.42,roofGable);
+gable(-2,10,32.5,38.5,RT,0.42,roofGable);
 // C — flat RCC roof with a parapet
 [[0,8,11.5,8],[11.5,8,11.5,0],[11.5,0,23.5,0],[23.5,0,23.5,12],[23.5,12,30.5,12],[30.5,12,30.5,31],[30.5,31,0,31],[0,31,0,8]].forEach(w=>wall(...w,RT+0.6,2.6,0.5,mat.ext,roofFlat));
 roofHip.visible=roofGable.visible=roofFlat.visible=false;
+// small top-floor room (tower room) at the back, over the first-floor bathroom block
+{const SB=RT, SH=8.5, tr=new THREE.Group(); gRoof.add(tr);
+ slab(rect(11.8,0.8,23.2,10.8),SB+0.1,0.1,mat.floor,tr);
+ wall(12,0.5,23,0.5,SB,SH,0.75,e,tr);  win(16,0.5,19,0.5,SB,3,3.5,tr,1);
+ wall(12,11,23,11,SB,SH,0.75,e,tr);    win(15,11,20,11,SB,3,3.5,tr,1);
+ wall(12,0.5,12,11,SB,SH,0.75,e,tr);
+ wall(23,0.5,23,11,SB,SH,0.75,e,tr);   win(23,4.3,23,7.3,SB,3,3.5,tr,1);
+ box(11.2,1.0,0.56,mat.laterite,X(17.5),SB+SH-0.45,Z(11.28),tr); // laterite band on the tower front
+ slab(rect(11.6,0.1,23.4,11.4),SB+SH+0.4,0.4,mat.slab,tr);
+ hip(10.8,-0.8,24.2,12.3,SB+SH+0.45,0.55,tr);}
 // lower tile roof wrapping the ground floor (front + left over car porch)
 const LS=0.35, L0=B+H+0.8;
 const fH=(x,y)=>L0-LS*(y-40), lH=(x,y)=>L0+LS*x;
