@@ -93,7 +93,7 @@ tr.sum td{font-weight:600}
 <div class="wrap">
 <header>
   <h1>Meljith house renovation<span>Your plan, built as a two-storey Kerala home — Byndoor</span></h1>
-  <p class="lede">This is the design I recommend you build from your plan. The ground floor stays as drawn; a lighter new first floor goes on top with two bedrooms, two bathrooms, a hall and a deep front balcony, under a red clay-tile Kerala gable roof in the shape of the photo you sent (charcoal pillars, white walls, wood windows) — plus a small top-floor tower room at the back with its own little tiled roof. Drag to turn the model, pinch or scroll to zoom, switch the wall colour, roof design and balcony railing, and use <b>Top view</b> to see the roof.</p>
+  <p class="lede">This is the design I recommend you build from your plan. The ground floor stays as drawn; a lighter new first floor goes on top with two bedrooms, two bathrooms, a hall and a deep front balcony, under a red clay-tile Kerala gable roof in the shape of the photo you sent (charcoal pillars, white walls, wood windows) — plus a small top-floor tower room at the back with its own little tiled roof. Drag to turn the model, pinch or scroll to zoom, switch the wall colour, roof design, <b>front style</b> (Kerala louvre, stone &amp; wood, or traditional — the two pictures you sent) and balcony railing, and use <b>Top view</b> to see the roof.</p>
 </header>
 
 <section class="viewer" aria-label="3D model of the house">
@@ -118,6 +118,11 @@ tr.sum td{font-weight:600}
       <button data-roof="gable" aria-pressed="false">Clay gable</button>
       <button data-roof="flat" aria-pressed="false">Flat RCC</button>
     </div>
+    <div class="seg" role="group" aria-label="Front style"><span class="lab">Front</span>
+      <button data-front="kerala" aria-pressed="true">Kerala louvre</button>
+      <button data-front="stone" aria-pressed="false">Stone &amp; wood</button>
+      <button data-front="trad" aria-pressed="false">Traditional</button>
+    </div>
     <div class="seg" role="group" aria-label="Balcony railing"><span class="lab">Balcony</span>
       <button data-bal="wood" aria-pressed="false">Wood</button>
       <button data-bal="glass" aria-pressed="true">Glass</button>
@@ -135,6 +140,7 @@ tr.sum td{font-weight:600}
   <div><b>2 bed + 2 bath</b><small>Upstairs, with hall</small></div>
   <div><b>4 roof designs</b><small>Photo gable, clay hip, clay gable or flat RCC</small></div>
   <div><b>Small top room</b><small>11'0" × 10'6" tower room at the back</small></div>
+  <div><b>3 front styles</b><small>Kerala louvre, stone &amp; wood, traditional</small></div>
 </div>
 
 <section class="rec">
@@ -736,18 +742,41 @@ wall(0,39.25,7.5,39.25,B,H,t,e,g1); wall(10.5,39.25,12,39.25,B,H,t,e,g1); door(7
 win(2,39.25,5.5,39.25,B,3,4,g1,1);
 wall(7.5,39.25,10.5,39.25,B+7.2,H-7.2,t,e,g1);
 wall(12,36,12,45.75,B,H,t,e,g1); win(12,40.5,12,44,B,3,4,g1,1);
-// square charcoal sitout pillars, like the photo
-[[0.7,45.15],[6.2,45.15]].forEach(([px,py])=>{box(1.0,H-0.5,1.0,mat.pillar,X(px),B+(H-0.5)/2,Z(py),g1);box(1.3,0.4,1.3,mat.wood,X(px),B+0.2,Z(py),g1);});
-// --- Kerala-contemporary front details (option 2) ---
+// --- three switchable front styles ---
+const fA1=new THREE.Group(),fB1=new THREE.Group(),fC1=new THREE.Group();
+gGF.add(fA1,fB1,fC1);
+const fA2=new THREE.Group(),fB2=new THREE.Group(),fC2=new THREE.Group();
+gFF.add(fA2,fB2,fC2);
+const fCr=new THREE.Group(); gRoof.add(fCr);
+// grey stone cladding texture (for the stone & wood and traditional fronts)
+const gsc=document.createElement('canvas');gsc.width=128;gsc.height=128;const gsk=gsc.getContext('2d');
+gsk.fillStyle='#32373C';gsk.fillRect(0,0,128,128);
+for(let r=0;r<8;r++){let x=-(r%2)*20;while(x<128){const w=20+Math.random()*26;gsk.fillStyle='hsl(210,'+(3+Math.random()*5)+'%,'+(25+Math.random()*15)+'%)';gsk.fillRect(x+1.5,r*16+1.5,w-3,13);x+=w;}}
+const gst=new THREE.CanvasTexture(gsc);gst.wrapS=gst.wrapT=THREE.RepeatWrapping;gst.repeat.set(1.5,3);gst.encoding=THREE.sRGBEncoding;
+mat.gstone=new THREE.MeshStandardMaterial({map:gst,roughness:0.95});
+// A — Kerala louvre (as built so far): charcoal pillars, laterite bands, wood louvre screen
+[[0.7,45.15],[6.2,45.15]].forEach(([px,py])=>{box(1.0,H-0.5,1.0,mat.pillar,X(px),B+(H-0.5)/2,Z(py),fA1);box(1.3,0.4,1.3,mat.wood,X(px),B+0.2,Z(py),fA1);});
 mat.laterite=M(0x9A4A2E);
 const bandY=B+H-0.35;
-box(18.8,1.0,0.56,mat.laterite,X(21.25),bandY,Z(45.9),g1);   // laterite band over the front-right wall
-box(0.56,1.0,34,mat.laterite,X(30.78),bandY,Z(28.5),g1);     // laterite band, right side
-box(0.56,1.0,32,mat.laterite,X(-0.28),bandY,Z(23),g1);       // laterite band, left side
-box(12.6,1.0,0.56,mat.laterite,X(5.9),bandY,Z(39.1),g1);     // laterite band over the sitout
-// full-height wood louvre screen on the ground-floor front-right
-box(6,H-1.5,0.4,mat.frame,X(27.5),B+(H-1.5)/2,Z(45.95),g1);
-for(let i=0;i<9;i++) box(6.2,0.5,0.75,mat.wood,X(27.5),B+0.7+i*0.95,Z(46.15),g1);
+box(18.8,1.0,0.56,mat.laterite,X(21.25),bandY,Z(45.9),fA1);  // laterite band over the front-right wall
+box(0.56,1.0,34,mat.laterite,X(30.78),bandY,Z(28.5),fA1);    // laterite band, right side
+box(0.56,1.0,32,mat.laterite,X(-0.28),bandY,Z(23),fA1);      // laterite band, left side
+box(12.6,1.0,0.56,mat.laterite,X(5.9),bandY,Z(39.1),fA1);    // laterite band over the sitout
+box(6,H-1.5,0.4,mat.frame,X(27.5),B+(H-1.5)/2,Z(45.95),fA1); // GF wood louvre screen
+for(let i=0;i<9;i++) box(6.2,0.5,0.75,mat.wood,X(27.5),B+0.7+i*0.95,Z(46.15),fA1);
+// B — stone & wood (your first picture): grey stone block, round wood pillars on stone pedestals
+box(6,H+1.1,0.5,mat.gstone,X(27.5),B+(H+1.1)/2-0.4,Z(45.95),fB1); // full-height stone block, front-right
+box(32,B,0.6,mat.gstone,X(15.25),B/2,Z(46.05),fB1);               // stone-clad plinth along the front
+[[0.7,45.15],[6.2,45.15]].forEach(([px,py])=>{
+  box(1.3,2.0,1.3,mat.gstone,X(px),B+1.0,Z(py),fB1);
+  const c=new THREE.Mesh(new THREE.CylinderGeometry(0.42,0.5,H-2.6,14),mat.wood);
+  c.position.set(X(px),B+2.0+(H-2.6)/2,Z(py));c.castShadow=true;fB1.add(c);});
+[[14,45.9],[26.5,45.9]].forEach(([x,y])=>box(0.35,0.85,0.3,mat.lamp,X(x),B+7,Z(y),fB1)); // warm wall lamps
+// C — traditional (your second picture): white pillars, stone plinth
+[[0.7,45.15],[6.2,45.15]].forEach(([px,py])=>{box(1.0,H-0.5,1.0,mat.ext,X(px),B+(H-0.5)/2,Z(py),fC1);box(1.3,0.4,1.3,mat.gstone,X(px),B+0.2,Z(py),fC1);});
+box(32,B,0.6,mat.gstone,X(15.25),B/2,Z(46.05),fC1);               // stone-clad plinth along the front
+[[14,45.9],[26.5,45.9]].forEach(([x,y])=>box(0.35,0.85,0.3,mat.lamp,X(x),B+7,Z(y),fC1));
+fB1.visible=fC1.visible=false;
 // interior
 wall(11.5,0,11.5,8.5,B,H,t,i1,g1); wall(11.5,11.25,23.5,11.25,B,H,t,i1,g1);
 wall(12,13.5,12,20,B,H,t,i1,g1); wall(12,20,30.5,20,B,H,t,i1,g1);
@@ -853,10 +882,21 @@ rail(1.6,40,24.5,40,FB,balWood); rail(0,31,0,38.4,FB,balWood);
 railGlass(1.6,40,24.5,40,FB,balGlass); railGlass(0,31,0,38.4,FB,balGlass);
 railGrill(1.6,40,24.5,40,FB,balGrill); railGrill(0,31,0,38.4,FB,balGrill);
 balWood.visible=balGrill.visible=false;
-box(3,H,5.5,mat.wood,X(29),FB+H/2,Z(37.75),g2);              // balcony right pier (wood, ties into the louvre)
 box(1.6,H,1.6,mat.ext,X(0.8),FB+H/2,Z(39.2),g2);             // balcony left pier (white render)
-box(6,H,0.4,mat.frame,X(27.5),FB+H/2,Z(40.0),g2);            // first-floor louvre backing board
-for(let i=0;i<10;i++) box(6.2,0.5,0.75,mat.wood,X(27.5),FB+0.7+i*0.95,Z(40.2),g2);
+// first-floor pieces of the three front styles
+box(3,H,5.5,mat.wood,X(29),FB+H/2,Z(37.75),fA2);             // A: wood pier, ties into the louvre
+box(6,H,0.4,mat.frame,X(27.5),FB+H/2,Z(40.0),fA2);           // A: louvre backing board
+for(let i=0;i<10;i++) box(6.2,0.5,0.75,mat.wood,X(27.5),FB+0.7+i*0.95,Z(40.2),fA2);
+box(3,H,5.5,mat.gstone,X(29),FB+H/2,Z(37.75),fB2);           // B: grey stone pier
+box(6,H,0.45,mat.gstone,X(27.5),FB+H/2,Z(40.0),fB2);         // B: stone panel continues up the front
+box(1.6,H,1.6,mat.ext,X(29),FB+H/2,Z(37.75),fC2);            // C: plain white pier
+// C: four white verandah posts carrying the roof over the balcony, like your picture
+[2.2,9.5,16.5,23.9].forEach(x=>box(1.1,H,1.1,mat.ext,X(x),FB+H/2,Z(39.4),fC2));
+{const mfl=M(0xC9527E);                                       // C: planter row on the balcony rail
+ for(let x=3;x<=23;x+=2.6){box(1.7,0.6,0.7,fm.leaf,X(x),FB+3.7,Z(39.8),fC2);box(0.4,0.35,0.4,mfl,X(x+0.5),FB+4.1,Z(39.8),fC2);}}
+{const fin=new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.45,1.5,10),fm.brass);fin.position.set(X(11.5),FB+H+6.7,Z(39.0));fCr.add(fin);
+ const bal=new THREE.Mesh(new THREE.SphereGeometry(0.24,12,10),fm.brass);bal.position.set(X(11.5),FB+H+7.7,Z(39.0));fCr.add(bal);}
+fB2.visible=fC2.visible=fCr.visible=false;
 [[6.5,31.3],[18,31.3]].forEach(([x,y])=>box(0.4,0.9,0.3,mat.lamp,X(x),FB+7.6,Z(y),g2));
 // open terrace above pooja + store
 [[0,0,11.5,0],[0,0,0,8]].forEach(p=>wall(...p,FB,2.8,0.5,e,g2));
@@ -978,9 +1018,14 @@ document.querySelectorAll('[data-roof]').forEach(b=>b.addEventListener('click',(
   for(const k in roofGroups)roofGroups[k].visible=(k===b.dataset.roof);
 }));
 const balGroups={wood:balWood,glass:balGlass,grill:balGrill};
-document.querySelectorAll('[data-bal]').forEach(b=>b.addEventListener('click',()=>{
-  document.querySelectorAll('[data-bal]').forEach(x=>x.setAttribute('aria-pressed',x===b));
-  for(const k in balGroups)balGroups[k].visible=(k===b.dataset.bal);
+const setBal=k=>{for(const b in balGroups)balGroups[b].visible=(b===k);
+  document.querySelectorAll('[data-bal]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.bal===k));};
+document.querySelectorAll('[data-bal]').forEach(b=>b.addEventListener('click',()=>setBal(b.dataset.bal)));
+const frontGroups={kerala:[fA1,fA2],stone:[fB1,fB2],trad:[fC1,fC2,fCr]};
+document.querySelectorAll('[data-front]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[data-front]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  for(const k in frontGroups)frontGroups[k].forEach(g=>g.visible=(k===b.dataset.front));
+  setBal(b.dataset.front==='kerala'?'glass':'wood'); // each style brings its matching railing
 }));
 const spin=document.getElementById('spin');
 spin.addEventListener('click',()=>{controls.autoRotate=!controls.autoRotate;spin.setAttribute('aria-pressed',controls.autoRotate);});
