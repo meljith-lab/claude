@@ -93,7 +93,7 @@ tr.sum td{font-weight:600}
 <div class="wrap">
 <header>
   <h1>Meljith house renovation<span>Your plan, built as a two-storey Kerala home — Byndoor</span></h1>
-  <p class="lede">This is the design I recommend you build from your plan. The ground floor stays as drawn; a lighter new first floor goes on top with two bedrooms, two bathrooms, a hall and a deep front balcony, under a red clay-tile Kerala gable roof in the shape of the photo you sent (charcoal pillars, white walls, wood windows) — plus a small top-floor tower room at the back with its own little tiled roof. Drag to turn the model, pinch or scroll to zoom, switch the wall colour, roof design, <b>front style</b> (Kerala louvre, stone &amp; wood, or traditional — the two pictures you sent) and balcony railing, and use <b>Top view</b> to see the roof.</p>
+  <p class="lede">This is the design I recommend you build from your plan. The ground floor stays as drawn; a lighter new first floor goes on top with two bedrooms, two bathrooms, a hall and a deep front balcony. On top sits the final <b>top floor</b> from your pictures: one small room and a hall under a clay-tile hip roof with the lattice gable, and a big <b>open terrace</b> in front with black railings on white lamp posts, bougainvillea planters and a terracotta jali by the terrace door. Drag to turn the model, pinch or scroll to zoom, switch the wall colour, <b>front style</b> and balcony railing, and use <b>Top view</b> to read the top-floor layout.</p>
 </header>
 
 <section class="viewer" aria-label="3D model of the house">
@@ -111,12 +111,6 @@ tr.sum td{font-weight:600}
       <button class="sw" data-col="#E0558C" style="background:#E0558C" aria-label="Pink, like now" aria-pressed="false"></button>
       <button class="sw" data-col="#C7D3B5" style="background:#C7D3B5" aria-label="Sage green" aria-pressed="false"></button>
       <button class="sw" data-col="#E9C98E" style="background:#E9C98E" aria-label="Sand yellow" aria-pressed="false"></button>
-    </div>
-    <div class="seg" role="group" aria-label="Roof design"><span class="lab">Roof</span>
-      <button data-roof="photo" aria-pressed="true">Gable · photo</button>
-      <button data-roof="hip" aria-pressed="false">Clay hip</button>
-      <button data-roof="gable" aria-pressed="false">Clay gable</button>
-      <button data-roof="flat" aria-pressed="false">Flat RCC</button>
     </div>
     <div class="seg" role="group" aria-label="Front style"><span class="lab">Front</span>
       <button data-front="kerala" aria-pressed="false">Kerala louvre</button>
@@ -138,8 +132,8 @@ tr.sum td{font-weight:600}
   <div><b>770 sq ft</b><small>New first floor rooms</small></div>
   <div><b>260 sq ft</b><small>First floor balcony</small></div>
   <div><b>2 bed + 2 bath</b><small>Upstairs, with hall</small></div>
-  <div><b>4 roof designs</b><small>Photo gable, clay hip, clay gable or flat RCC</small></div>
-  <div><b>Small top room</b><small>11'0" × 10'6" tower room at the back</small></div>
+  <div><b>Top floor — final</b><small>Room 12'×7' + hall 12'×10'6" under a hip roof</small></div>
+  <div><b>Open roof terrace</b><small>~430 sq ft with railing, lamps &amp; flowers</small></div>
   <div><b>3 front styles</b><small>Kerala louvre, stone &amp; wood, traditional</small></div>
 </div>
 
@@ -549,7 +543,7 @@ tr.sum td{font-weight:600}
     <li><b>Balcony and front:</b> switch the balcony railing between wood, glass and steel grill in the viewer, and see the four front designs in the section above. Tell me which front you want and I will build it into the model and cost it.</li>
     <li><b>First floor kitchen:</b> the small upstairs kitchen needs a water line and a drain running down to the ground floor, plus a gas point or an induction hob and a window or exhaust on the outside wall. Keeping it over the ground floor kitchen or bathroom wall keeps the pipes short.</li>
     <li><b>Photo look in clay:</b> the gable shape from the photo is built in ordinary red clay Mangalore tiles — no extra tile cost. The charcoal pillars and white walls are only paint, and the wood-look window frames can be teak-polished WPC to last near the sea air.</li>
-    <li><b>Small top room:</b> the 11' × 10'6" tower room sits over the first-floor bathroom block, so its walls land on walls below (the front wall needs one small beam in the hall ceiling). Reached by continuing the internal stair one short flight. Adds roughly ₹2.5–3 lakh over the ₹26 lakh estimate — skip it or build it later; the house works either way.</li>
+    <li><b>Top floor (final):</b> the small room (12'×7') and hall (12'×10'6") sit exactly over the first-floor walls at x11.5/23.5 and y8/19, so every wall lands on a wall below — no extra beams. The open terrace is the first-floor roof slab, waterproofed and floored, with a 3'6" railing (black MS rails on white masonry posts with lamps) and flower planters. Reached by continuing the internal stair one more flight. Adds roughly ₹4.5–5 lakh over the ₹26 lakh estimate — and it can be built later; the house below is complete without it.</li>
     <li><b>Permission:</b> get the plan approved by Byndoor Town Panchayat before starting.</li>
     <li><b>Coastal rain:</b> slope the balcony floor towards a drain, waterproof the open back terrace, and keep the wide roof overhangs shown in the model.</li>
   </ul>
@@ -693,8 +687,8 @@ function gable(x1,y1,x2,y2,e,p,g){
   box(b-a,0.7,0.3,mat.wood,xm,e-0.2,d,g);
 }
 const site=new THREE.Group(), gGF=new THREE.Group(), gFF=new THREE.Group(), gRoof=new THREE.Group();
-const lGF=new THREE.Group(), lFF=new THREE.Group();
-[site,gGF,gFF,gRoof,lGF,lFF].forEach(g=>scene.add(g));
+const lGF=new THREE.Group(), lFF=new THREE.Group(), lTF=new THREE.Group();
+[site,gGF,gFF,gRoof,lGF,lFF,lTF].forEach(g=>scene.add(g));
 
 /* site */
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(400,400),mat.grass);
@@ -918,8 +912,9 @@ box(1.6,H,1.6,mat.ext,X(29),FB+H/2,Z(37.75),fC2);            // C: plain white p
 [2.2,9.5,16.5,23.9].forEach(x=>box(1.1,H,1.1,mat.ext,X(x),FB+H/2,Z(39.4),fC2));
 {const mfl=M(0xC9527E);                                       // C: planter row on the balcony rail
  for(let x=3;x<=23;x+=2.6){box(1.7,0.6,0.7,fm.leaf,X(x),FB+3.7,Z(39.8),fC2);box(0.4,0.35,0.4,mfl,X(x+0.5),FB+4.1,Z(39.8),fC2);}}
-{const fin=new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.45,1.5,10),fm.brass);fin.position.set(X(11.5),FB+H+6.7,Z(39.0));fCr.add(fin);
- const bal=new THREE.Mesh(new THREE.SphereGeometry(0.24,12,10),fm.brass);bal.position.set(X(11.5),FB+H+7.7,Z(39.0));fCr.add(bal);}
+// C: wood pergola over the balcony, carried by the four white posts
+{box(23.5,0.3,0.5,mat.wood,X(13),FB+H-0.35,Z(31.8),fC2);box(23.5,0.3,0.5,mat.wood,X(13),FB+H-0.35,Z(39.5),fC2);
+ for(let x=2.2;x<=24;x+=2.2)box(0.35,0.22,8.6,mat.wood,X(x),FB+H-0.15,Z(35.65),fC2);}
 fA2.visible=fC2.visible=fCr.visible=false;
 [[6.5,31.3],[18,31.3]].forEach(([x,y])=>box(0.4,0.9,0.3,mat.lamp,X(x),FB+7.6,Z(y),g2));
 // open terrace above pooja + store
@@ -941,31 +936,48 @@ label('Balcony',`27'6" × 9'0"`,13.75,35.5,LF-2,lFF); label('Stair up','from gro
 /* roofs */
 const R=FB+H, RT=R+0.6;
 slab(rect(0,8,23.5,31),RT,0.6,mat.slab,gRoof);slab(rect(23.5,12,30.5,31),RT,0.6,mat.slab,gRoof);slab(rect(11.5,0,23.5,8),RT,0.6,mat.slab,gRoof);
-// four roof designs you can switch in the viewer
-const roofPhoto=new THREE.Group(), roofHip=new THREE.Group(), roofGable=new THREE.Group(), roofFlat=new THREE.Group();
-gRoof.add(roofPhoto,roofHip,roofGable,roofFlat);
-// D — photo match (default): clay tiles, hipped sides, one big gable facing the road
-hip(-2,10,32.5,38.5,RT,0.55,roofPhoto);
-gable(1.5,24,21.5,39.6,RT,0.52,roofPhoto);
-// A — clay hip roof with a small lattice gable over the balcony
-hip(-2,10,32.5,38.5,RT,0.6,roofHip);
-gable(17.5,26,32.5,39,RT,0.6,roofHip);
-for(let x=1.5;x<=30;x+=3.5){const l=new THREE.Mesh(new THREE.CylinderGeometry(0.25,0.25,0.15,12),mat.lamp);l.position.set(X(x),RT+0.25,Z(37.5));roofHip.add(l);}
-// B — clay gable (Mangalore-tile pitched roof, gable ends to the sides)
-gable(-2,10,32.5,38.5,RT,0.42,roofGable);
-// C — flat RCC roof with a parapet
-[[0,8,11.5,8],[11.5,8,11.5,0],[11.5,0,23.5,0],[23.5,0,23.5,12],[23.5,12,30.5,12],[30.5,12,30.5,31],[30.5,31,0,31],[0,31,0,8]].forEach(w=>wall(...w,RT+0.6,2.6,0.5,mat.ext,roofFlat));
-roofHip.visible=roofGable.visible=roofFlat.visible=false;
-// small top-floor room (tower room) at the back, over the first-floor bathroom block
-{const SB=RT, SH=8.5, tr=new THREE.Group(); gRoof.add(tr);
- slab(rect(11.8,0.8,23.2,10.8),SB+0.1,0.1,mat.floor,tr);
- wall(12,0.5,23,0.5,SB,SH,0.75,e,tr);  win(16,0.5,19,0.5,SB,3,3.5,tr,1);
- wall(12,11,23,11,SB,SH,0.75,e,tr);    win(15,11,20,11,SB,3,3.5,tr,1);
- wall(12,0.5,12,11,SB,SH,0.75,e,tr);
- wall(23,0.5,23,11,SB,SH,0.75,e,tr);   win(23,4.3,23,7.3,SB,3,3.5,tr,1);
- box(11.2,1.0,0.56,mat.laterite,X(17.5),SB+SH-0.45,Z(11.28),tr); // laterite band on the tower front
- slab(rect(11.6,0.1,23.4,11.4),SB+SH+0.4,0.4,mat.slab,tr);
- hip(10.8,-0.8,24.2,12.3,SB+SH+0.45,0.55,tr);}
+// FINAL top floor: one small room + a hall at the back, big open terrace in front (your last two pictures)
+const SB=RT, SH=9;
+// block walls land exactly on the first-floor walls below (x11.5, x23.5, y8, y19)
+slab(rect(11.8,0.9,23.2,18.6),SB+0.1,0.1,mat.floor,gRoof);
+wall(11.5,0.5,23.5,0.5,SB,SH,0.75,e,gRoof); win(16,0.5,19,0.5,SB,3,3.5,gRoof,1);
+wall(11.5,0.5,11.5,19,SB,SH,0.75,e,gRoof);  win(11.5,11,11.5,15,SB,3,3.5,gRoof,1);
+wall(23.5,0.5,23.5,19,SB,SH,0.75,e,gRoof);  win(23.5,3,23.5,6,SB,3,3.5,gRoof,1); win(23.5,11,23.5,15,SB,3,3.5,gRoof,1);
+wall(11.5,19,14.5,19,SB,SH,0.75,e,gRoof); door(14.5,19,17,19,SB,gRoof); wall(14.5,19,17,19,SB+7.2,SH-7.2,0.75,e,gRoof);
+wall(17,19,19,19,SB,SH,0.75,e,gRoof); win(19,19,22.5,19,SB,2.5,4,gRoof,1); wall(22.5,19,23.5,19,SB,SH,0.75,e,gRoof);
+wall(11.5,8,18,8,SB,SH,0.5,i1,gRoof); wall(20.5,8,23.5,8,SB,SH,0.5,i1,gRoof); wall(18,8,20.5,8,SB+7.2,SH-7.2,0.5,i1,gRoof);
+// terracotta jali panel beside the terrace door, like your photo
+box(2.4,4.6,0.3,mat.laterite,X(13),SB+4.4,Z(19.45),gRoof);
+for(let r=0;r<5;r++)for(let c=0;c<3;c++)box(0.42,0.42,0.34,M(0x6B2F1C),X(12.3+c*0.7),SB+2.6+r*0.9,Z(19.45),gRoof);
+// ceiling + clay hip roof with the lattice gable facing the road, over the block only
+slab(rect(11.2,0.2,23.8,19.6),SB+SH+0.35,0.35,mat.slab,gRoof);
+hip(10.3,-0.8,24.7,20.5,SB+SH+0.4,0.55,gRoof);
+gable(12.8,10,22.2,20.9,SB+SH+0.4,0.5,gRoof);
+// open terrace decks in front, left and right of the block
+slab(rect(0,19,30.5,31),SB+0.07,0.07,mat.balc,gRoof);
+slab(rect(0,8,11.5,19),SB+0.07,0.07,mat.balc,gRoof);
+slab(rect(23.5,12,30.5,19),SB+0.07,0.07,mat.balc,gRoof);
+// terrace railing like your photo: white posts with lamps on top + black horizontal rails
+function trail(x1,y1,x2,y2,g){
+  const horiz=y1===y2,L=horiz?Math.abs(x2-x1):Math.abs(y2-y1),n=Math.max(1,Math.round(L/7.5));
+  for(let i=0;i<=n;i++){const f=i/n,px=x1+(x2-x1)*f,py=y1+(y2-y1)*f;
+    box(1.0,3.4,1.0,mat.ext,X(px),SB+1.7,Z(py),g);
+    box(0.5,0.45,0.5,mat.lamp,X(px),SB+3.65,Z(py),g);}
+  [1.1,1.9,2.7].forEach(h=>{const d=horiz?[L,0.14,0.14]:[0.14,0.14,L];
+    box(d[0],d[1],d[2],mat.black,X((x1+x2)/2),SB+h,Z((y1+y2)/2),g);});
+}
+trail(0.3,30.7,30.2,30.7,gRoof);   // front edge
+trail(0.3,8.3,0.3,30.7,gRoof);     // left edge
+trail(0.3,8.3,11.2,8.3,gRoof);     // back edge of the left terrace
+trail(30.2,12.3,30.2,30.7,gRoof);  // right edge
+trail(23.8,12.3,30.2,12.3,gRoof);  // back edge of the right terrace
+// bougainvillea planters spilling over the terrace front, like your photo
+{const mfl2=M(0xD14D86);
+ [[4,30.2],[13,30.2],[22,30.2],[27.5,30.2]].forEach(([x,y])=>{box(2.6,0.8,0.9,fm.leaf,X(x),SB+1.1,Z(y),gRoof);box(2.2,0.5,0.7,mfl2,X(x),SB+1.7,Z(y),gRoof);});
+ box(2.2,0.6,0.8,fm.leaf,X(1.1),SB+1.1,Z(14),gRoof);box(1.8,0.4,0.6,mfl2,X(1.1),SB+1.6,Z(14),gRoof);}
+// terrace labels (shown in Top view)
+label('Hall',`12'0" × 10'6"`,17.5,13.5,SB+5,lTF); label('Room',`12'0" × 7'0"`,17.5,4,SB+5,lTF);
+label('Open terrace','with flower planters',13,25,SB+5,lTF);
 // lower tile roof wrapping the ground floor (front + left over car porch)
 const LS=0.35, L0=B+H+0.8;
 const fH=(x,y)=>L0-LS*(y-40), lH=(x,y)=>L0+LS*x;
@@ -996,7 +1008,7 @@ lamp(29,40.6,FB+6.5,0.4,0.9,0.3,gFF); lamp(0.8,40.1,FB+7,0.4,0.9,0.3,gFF);
 box(1.2,0.15,1.2,mat.lamp,X(6),B+H-0.1,Z(42.5),gGF);
 box(0.05,4,0.05,mat.black,X(12),23,Z(35.5),gFF);
 {const p=new THREE.Mesh(new THREE.SphereGeometry(0.45,14,10),mat.lamp);p.position.set(X(12),20.8,Z(35.5));gFF.add(p);}
-[6,16,26].forEach(x=>glow(x,37.5,RT-0.6));
+[6,16,26].forEach(x=>glow(x,30.7,SB+3.6,1,14)); // terrace post lamps
 glow(6.5,32.5,FB+7.6); glow(18,32.5,FB+7.6);
 glow(14,47,B+7); glow(28,47,B+7);
 glow(14,65,5.6,1,16); glow(24,65,5.6,1,16);
@@ -1014,14 +1026,14 @@ const views={
   whole:{pos:[46,34,74],tgt:[-2,9,6],show:[gGF,gFF,gRoof],labels:[]},
   gf:{pos:[2,64,40],tgt:[0,1,4],show:[gGF],labels:[lGF]},
   ff:{pos:[2,74,44],tgt:[0,11,4],show:[gGF,gFF],labels:[lFF]},
-  top:{pos:[0,125,8],tgt:[0,0,3],show:[gGF,gFF,gRoof],labels:[]}
+  top:{pos:[0,125,8],tgt:[0,0,3],show:[gGF,gFF,gRoof],labels:[lTF]}
 };
-lGF.visible=lFF.visible=false;
+lGF.visible=lFF.visible=lTF.visible=false;
 let anim=null;
 function setView(k){
   const v=views[k];
   [gGF,gFF,gRoof].forEach(g=>g.visible=v.show.includes(g));
-  [lGF,lFF].forEach(g=>g.visible=v.labels.includes(g));
+  [lGF,lFF,lTF].forEach(g=>g.visible=v.labels.includes(g));
   const p0=camera.position.clone(), t0=controls.target.clone();
   const p1=new THREE.Vector3(...v.pos), t1=new THREE.Vector3(...v.tgt);
   if(reduce){camera.position.copy(p1);controls.target.copy(t1);return;}
@@ -1035,11 +1047,6 @@ document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',(
 document.querySelectorAll('[data-col]').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('[data-col]').forEach(x=>x.setAttribute('aria-pressed',x===b));
   mat.ext.color.set(b.dataset.col);
-}));
-const roofGroups={photo:roofPhoto,hip:roofHip,gable:roofGable,flat:roofFlat};
-document.querySelectorAll('[data-roof]').forEach(b=>b.addEventListener('click',()=>{
-  document.querySelectorAll('[data-roof]').forEach(x=>x.setAttribute('aria-pressed',x===b));
-  for(const k in roofGroups)roofGroups[k].visible=(k===b.dataset.roof);
 }));
 const balGroups={wood:balWood,glass:balGlass,grill:balGrill};
 const setBal=k=>{for(const b in balGroups)balGroups[b].visible=(b===k);
