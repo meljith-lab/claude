@@ -93,7 +93,7 @@ tr.sum td{font-weight:600}
 <div class="wrap">
 <header>
   <h1>Meljith house renovation<span>Your plan, built as a two-storey Kerala home — Byndoor</span></h1>
-  <p class="lede">This is the design I recommend you build from your plan. The ground floor stays as drawn; a lighter new first floor goes on top with two bedrooms, two bathrooms, a hall and a deep front balcony. On top sits the final <b>top floor</b> from your pictures: one small room and a hall under a clay-tile hip roof with the lattice gable, and a big <b>open terrace</b> in front with black railings on white lamp posts, bougainvillea planters and a terracotta jali by the terrace door. Drag to turn the model, pinch or scroll to zoom, switch the wall colour, <b>front style</b> and balcony railing, and use <b>Top view</b> to read the top-floor layout.</p>
+  <p class="lede">This is the design I recommend you build from your plan. The ground floor stays as drawn; a lighter new first floor goes on top with two bedrooms, two bathrooms, a hall and a deep front balcony. On top sits the final <b>top floor</b> from your pictures: one small room and a hall under one big clay-tile hip roof that reaches forward over a <b>pillared verandah</b>, and an <b>open terrace</b> in front with black railings, bougainvillea planters, a laterite accent wall with lamps and a terracotta jali by the terrace door. Drag to turn the model, pinch or scroll to zoom, switch the wall colour, <b>front style</b> and balcony railing, and use <b>Top view</b> to read the top-floor layout.</p>
 </header>
 
 <section class="viewer" aria-label="3D model of the house">
@@ -543,7 +543,7 @@ tr.sum td{font-weight:600}
     <li><b>Balcony and front:</b> switch the balcony railing between wood, glass and steel grill in the viewer, and see the four front designs in the section above. Tell me which front you want and I will build it into the model and cost it.</li>
     <li><b>First floor kitchen:</b> the small upstairs kitchen needs a water line and a drain running down to the ground floor, plus a gas point or an induction hob and a window or exhaust on the outside wall. Keeping it over the ground floor kitchen or bathroom wall keeps the pipes short.</li>
     <li><b>Photo look in clay:</b> the gable shape from the photo is built in ordinary red clay Mangalore tiles — no extra tile cost. The charcoal pillars and white walls are only paint, and the wood-look window frames can be teak-polished WPC to last near the sea air.</li>
-    <li><b>Top floor (final):</b> the small room (12'×7') and hall (12'×10'6") sit exactly over the first-floor walls at x11.5/23.5 and y8/19, so every wall lands on a wall below — no extra beams. The open terrace is the first-floor roof slab, waterproofed and floored, with a 3'6" railing (black MS rails on white masonry posts with lamps) and flower planters. Reached by continuing the internal stair one more flight. Adds roughly ₹4.5–5 lakh over the ₹26 lakh estimate — and it can be built later; the house below is complete without it.</li>
+    <li><b>Top floor (final):</b> the small room (12'×7') and hall (12'×10'6") sit exactly over the first-floor walls at x11.5/23.5 and y8/19, so every wall lands on a wall below — no extra beams. The open terrace is the first-floor roof slab, waterproofed and floored, with a 3'6" black MS railing, wood pillars carrying the roof over the verandah strip, a laterite accent wall with lamps, and flower planters. Reached by continuing the internal stair one more flight. Adds roughly ₹4.5–5 lakh over the ₹26 lakh estimate — and it can be built later; the house below is complete without it.</li>
     <li><b>Permission:</b> get the plan approved by Byndoor Town Panchayat before starting.</li>
     <li><b>Coastal rain:</b> slope the balcony floor towards a drain, waterproof the open back terrace, and keep the wide roof overhangs shown in the model.</li>
   </ul>
@@ -712,6 +712,10 @@ palm(-26,-6,38,0.08); palm(-25,22,32,-0.06); palm(48,2,40,-0.05); palm(50,30,34,
 [16.5,21.5].forEach(x=>{box(4.9,4.6,0.3,mat.black,X(x),2.6,Z(64),site);box(1.2,4.6,0.36,mat.wood,X(x),2.6,Z(64),site);});
 [14,24].forEach(x=>{const l=new THREE.Mesh(new THREE.SphereGeometry(0.55,16,12),mat.lamp);l.position.set(X(x),5.6,Z(64));site.add(l);});
 // (the old outside staircase is removed; the stair is now inside the ground floor)
+// carport with a red sheet roof over the car, like your final photo
+{[[-12.5,25.5],[-12.5,38.5],[-0.8,25.5],[-0.8,38.5]].forEach(([x,y])=>box(0.28,7.6,0.28,mat.black,X(x),3.8,Z(y),site));
+ const sheet=box(13,0.14,14.5,M(0xC9402F),X(-6.6),8.1,Z(32),site);sheet.rotation.z=0.07;
+ for(let y=26.5;y<=38;y+=2.3)box(13,0.1,0.18,M(0x9A2F23),X(-6.6),8.2,Z(y),site).rotation.z=0.07;}
 {const car=new THREE.Group();box(6,2.6,13.5,mat.car,0,1.9,0,car);box(5.4,1.9,7,mat.car,0,4.1,0.5,car);
  box(5.5,1.4,6.6,mat.glass,0,4.1,0.5,car);[[-2.9,-4.2],[2.9,-4.2],[-2.9,4.2],[2.9,4.2]].forEach(([a,b])=>{const w=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.1,0.7,16),mat.black);w.rotation.z=Math.PI/2;w.position.set(a,1.1,b);car.add(w);});
  car.position.set(X(-6.5),0,Z(32));site.add(car);}
@@ -949,21 +953,25 @@ wall(11.5,8,18,8,SB,SH,0.5,i1,gRoof); wall(20.5,8,23.5,8,SB,SH,0.5,i1,gRoof); wa
 // terracotta jali panel beside the terrace door, like your photo
 box(2.4,4.6,0.3,mat.laterite,X(13),SB+4.4,Z(19.45),gRoof);
 for(let r=0;r<5;r++)for(let c=0;c<3;c++)box(0.42,0.42,0.34,M(0x6B2F1C),X(12.3+c*0.7),SB+2.6+r*0.9,Z(19.45),gRoof);
-// ceiling + clay hip roof with the lattice gable facing the road, over the block only
+// ceiling + one big clay-tile hip roof, reaching forward over a pillared verandah (your final photo)
 slab(rect(11.2,0.2,23.8,19.6),SB+SH+0.35,0.35,mat.slab,gRoof);
-hip(10.3,-0.8,24.7,20.5,SB+SH+0.4,0.55,gRoof);
-gable(12.8,10,22.2,20.9,SB+SH+0.4,0.5,gRoof);
+hip(9.8,-1,25.2,26,SB+SH+0.4,0.5,gRoof);
+// square wood pillars carrying the roof edge over the verandah
+[[10.4,25.2],[17.5,25.2],[24.6,25.2]].forEach(([px,py])=>{box(0.8,SH+0.4,0.8,mat.wood,X(px),SB+(SH+0.4)/2,Z(py),gRoof);box(1.1,0.35,1.1,mat.gstone,X(px),SB+0.18,Z(py),gRoof);});
+// laterite accent wall with warm lamps beside the terrace window, like your final photo
+box(2,SH-1,0.45,mat.stone,X(18),SB+(SH-1)/2,Z(19.4),gRoof);
+box(1,SH-1,0.45,mat.stone,X(23),SB+(SH-1)/2,Z(19.4),gRoof);
+[[18,19.7],[23,19.7]].forEach(([x,y])=>box(0.3,0.7,0.25,mat.lamp,X(x),SB+6,Z(y),gRoof));
 // open terrace decks in front, left and right of the block
 slab(rect(0,19,30.5,31),SB+0.07,0.07,mat.balc,gRoof);
 slab(rect(0,8,11.5,19),SB+0.07,0.07,mat.balc,gRoof);
 slab(rect(23.5,12,30.5,19),SB+0.07,0.07,mat.balc,gRoof);
-// terrace railing like your photo: white posts with lamps on top + black horizontal rails
+// terrace railing like your final photo: slim black posts + black horizontal rails
 function trail(x1,y1,x2,y2,g){
-  const horiz=y1===y2,L=horiz?Math.abs(x2-x1):Math.abs(y2-y1),n=Math.max(1,Math.round(L/7.5));
+  const horiz=y1===y2,L=horiz?Math.abs(x2-x1):Math.abs(y2-y1),n=Math.max(1,Math.round(L/6));
   for(let i=0;i<=n;i++){const f=i/n,px=x1+(x2-x1)*f,py=y1+(y2-y1)*f;
-    box(1.0,3.4,1.0,mat.ext,X(px),SB+1.7,Z(py),g);
-    box(0.5,0.45,0.5,mat.lamp,X(px),SB+3.65,Z(py),g);}
-  [1.1,1.9,2.7].forEach(h=>{const d=horiz?[L,0.14,0.14]:[0.14,0.14,L];
+    box(0.22,3.3,0.22,mat.black,X(px),SB+1.65,Z(py),g);}
+  [0.9,1.5,2.1,2.7,3.25].forEach(h=>{const d=horiz?[L,0.13,0.13]:[0.13,0.13,L];
     box(d[0],d[1],d[2],mat.black,X((x1+x2)/2),SB+h,Z((y1+y2)/2),g);});
 }
 trail(0.3,30.7,30.2,30.7,gRoof);   // front edge
@@ -1008,7 +1016,7 @@ lamp(29,40.6,FB+6.5,0.4,0.9,0.3,gFF); lamp(0.8,40.1,FB+7,0.4,0.9,0.3,gFF);
 box(1.2,0.15,1.2,mat.lamp,X(6),B+H-0.1,Z(42.5),gGF);
 box(0.05,4,0.05,mat.black,X(12),23,Z(35.5),gFF);
 {const p=new THREE.Mesh(new THREE.SphereGeometry(0.45,14,10),mat.lamp);p.position.set(X(12),20.8,Z(35.5));gFF.add(p);}
-[6,16,26].forEach(x=>glow(x,30.7,SB+3.6,1,14)); // terrace post lamps
+glow(18,20.5,SB+6,1.1,14); glow(23,20.5,SB+6,1.1,14); // verandah wall lamps
 glow(6.5,32.5,FB+7.6); glow(18,32.5,FB+7.6);
 glow(14,47,B+7); glow(28,47,B+7);
 glow(14,65,5.6,1,16); glow(24,65,5.6,1,16);
