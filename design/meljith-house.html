@@ -884,7 +884,7 @@ fb(17.5,0.4,17.6,5.5,0,6.5,mat.glass);fb(21.5,8.3,22.9,10.6,0,1.4,fm.white);
 // internal staircase: a straight flight rising inside the ground floor (back-left) to the first floor
 (function(){const top=B+H+0.5,sx0=1.2,sx1=5.0,yb=10.2,yt=2.6,n=16,rise=(top-B)/n,run=(yb-yt)/n;
   for(let i=0;i<n;i++){const h=rise*(i+1);box(sx1-sx0,h,run+0.25,mat.stair,X((sx0+sx1)/2),B+h/2,Z(yb-run*i-run/2),gGF);}
-  wall(sx0-0.35,yt-0.3,sx0-0.35,yb+0.3,B,top-B+0.5,0.4,mat.int,gGF);
+  // (no separate stair side-wall: the flight runs along the outside wall itself)
   for(let i=0;i<=n;i+=2){const f=i/n;box(0.14,2.2,0.14,mat.wood,X(sx1-0.25),B+rise*i+1.1,Z(yb-(yb-yt)*f),gGF);}})();
 [14,28].forEach(x=>fb(x,45.8,x+0.4,46.1,6.5,0.9,mat.lamp));
 // GF labels
