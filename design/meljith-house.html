@@ -570,6 +570,7 @@ tr.sum td{font-weight:600}
     <li><b>Verandah and terrace (final):</b> the 27'6" × 9' front strip has a covered verandah at the back (bench, chairs, terracotta jali panel on the back wall at the left, laterite accent wall with lamps around the door) and the whole balcony under the roof behind a 3'6" black MS railing with bougainvillea planters. The twelve fronts below stay as ideas; the model shows the final one.</li>
     <li><b>No upstairs kitchen in this layout</b> (as in your picture). If you want one later, the dining corner by the stair hall takes a small pantry with a sink; the pipes can drop to the ground-floor kitchen below.</li>
     <li><b>Photo look in clay:</b> the gable shape from the photo is built in ordinary red clay Mangalore tiles — no extra tile cost. The charcoal pillars and white walls are only paint, and the wood-look window frames can be teak-polished WPC to last near the sea air.</li>
+    <li><b>Cleaning the tank:</b> from the first-floor stair hall a fixed steel ladder on the back wall takes you up through a 2'6" × 3' hatch in the flat RCC roof (lockable cover). On the flat roof a 2'6" parapet keeps you safe, a short ladder goes up the tank stand, and the tank has rungs to its lid. No climbing on the tiles.</li>
     <li><b>Permission:</b> get the plan approved by Byndoor Town Panchayat before starting.</li>
     <li><b>Coastal rain:</b> slope the balcony floor towards a drain and keep the wide roof overhangs shown in the model.</li>
   </ul>
@@ -995,6 +996,17 @@ hip(-3,6.5,33.5,47.5,RT,0.36,gRoof,12);   // tiled hip roof over the rooms and t
  const pw=M(0xF2F2F2);const pv=new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.12,TP-RT+6.2,10),pw);pv.position.set(X(23.2),RT+(TP-RT+6.2)/2,Z(5.9));gRoof.add(pv);
  const ph=new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.12,2.4,10),pw);ph.rotation.z=Math.PI/2;ph.position.set(X(22.0),TP+6.2,Z(5.9));gRoof.add(ph);
  const el=new THREE.Mesh(new THREE.SphereGeometry(0.16,10,8),pw);el.position.set(X(23.2),TP+6.2,Z(5.9));gRoof.add(el);}
+// how you reach the tank: a 2'6" x 3' roof hatch in the flat slab over the stair hall, a fixed MS ladder below it on the back wall,
+// then a short steel ladder up the tank stand and rungs on the tank itself
+{const rc=M(0xEDE3CC,{roughness:0.9}), ms=M(0x2B2F33,{roughness:0.5,metalness:0.4});
+ box(3.0,0.7,3.4,rc,X(8.5),RT+0.35,Z(4.5),gRoof);                                   // hatch upstand on the flat roof
+ const cov=box(3.2,0.12,3.6,M(0x6E7276),X(8.5),RT+0.76,Z(4.5),gRoof);cov.rotation.x=-0.35;cov.position.z+=0.6;cov.position.y+=0.55; // cover, propped open
+ [[7.6],[9.4]].forEach(([x])=>box(0.1,RT-FB-0.3,0.1,ms,X(x),FB+(RT-FB-0.3)/2,Z(0.75),g2));  // ladder rails inside the stair hall
+ for(let h=1;h<RT-FB-0.6;h+=1)box(1.9,0.1,0.1,ms,X(8.5),FB+h,Z(0.75),g2);                  // rungs
+ [[17.4,2.0],[17.4,4.5]].forEach(([x,y])=>box(0.1,2.2,0.1,ms,X(x),RT+1.1,Z(y),gRoof));     // short ladder up the tank stand
+ for(let h=0.5;h<2.0;h+=0.5)box(0.1,0.1,2.5,ms,X(17.4),RT+h,Z(3.25),gRoof);
+ for(let h=0.8;h<5.2;h+=0.8)box(0.12,0.12,1.4,ms,X(18.25),RT+1.6+0.4+h,Z(3.25),gRoof);      // rungs on the tank side, up to the lid
+}
 /* porch: white canopy slab under the terrace edge (over the sitout and running left over the carport), and the small red-tile lean-to awning below it */
 slab(rect(0,45.75,12,48.75),FB-1.0,0.5,mat.slab,gGF); slab(rect(-3.5,41,0,48.75),FB-1.0,0.5,mat.slab,gGF);
 {const a=X(-1),b=X(17),z1=Z(46.0),z2=Z(50.0),y1=10.4,y2=9.1;
